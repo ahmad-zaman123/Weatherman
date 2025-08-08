@@ -15,7 +15,7 @@ def max_temperature(file_path, year):
         else:
             if max_temp is None or max_temp < int(data[index]["Max TemperatureC"]):
                 max_temp = int(data[index]["Max TemperatureC"])
-                day = datetime.strptime(data[index]["PKT"],day_format)
+                day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
     print(f"Highest : {max_temp}C on {temp_day}")
@@ -33,7 +33,7 @@ def min_temperature(file_path, year):
         else:
             if min_temp is None or min_temp > int(data[index]["Min TemperatureC"]):
                 min_temp = int(data[index]["Min TemperatureC"])
-                day = datetime.strptime(data[index]["PKT"],day_format)
+                day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
     print(f"Lowest : {min_temp}C on {temp_day}")
@@ -51,7 +51,7 @@ def max_humidity(file_path, year):
         else:
             if max_hum is None or max_hum < int(data[index]["Max Humidity"]):
                 max_hum = int(data[index]["Max Humidity"])
-                day = datetime.strptime(data[index]["PKT"],day_format)
+                day = datetime.strptime(data[index]["PKT"], day_format)
 
     hum_day = day.strftime("%B %d")
     print(f"Humidity : {max_hum}% on {hum_day}")
