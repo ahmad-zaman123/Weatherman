@@ -1,13 +1,12 @@
 from datetime import datetime
-from read_files import read_year
+from read_files import read_files
 
 
-# Calculate the highest temperature of year
 def max_temperature(file_path, year):
-    data = list(read_year(file_path, year))
+    data = list(read_files(file_path, year))
     max_temp = None
     day_format = "%Y-%m-%d"
-    day = ""
+    day = None
 
     for index in range(len(data)):
         if data[index]["Max TemperatureC"] == "":
@@ -18,14 +17,13 @@ def max_temperature(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
-    print(f"Highest : {max_temp}C on {temp_day}")
+    return max_temp, temp_day
 
-# Calculate the lowest temperature of year
 def min_temperature(file_path, year):
-    data = list(read_year(file_path, year))
+    data = list(read_files(file_path, year))
     min_temp = None
     day_format = "%Y-%m-%d"
-    day = ""
+    day = None
 
     for index in range(len(data)):
         if data[index]["Min TemperatureC"] == "":
@@ -36,14 +34,13 @@ def min_temperature(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
-    print(f"Lowest : {min_temp}C on {temp_day}")
+    return min_temp, temp_day
 
-# Calculate the highest humidity of year
 def max_humidity(file_path, year):
-    data = list(read_year(file_path, year))
+    data = list(read_files(file_path, year))
     max_hum = None
     day_format = "%Y-%m-%d"
-    day = ""
+    day = None
 
     for index in range(len(data)):
         if data[index]["Max Humidity"] == "":
@@ -54,4 +51,4 @@ def max_humidity(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     hum_day = day.strftime("%B %d")
-    print(f"Humidity : {max_hum}% on {hum_day}")
+    return max_hum, hum_day

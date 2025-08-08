@@ -20,10 +20,12 @@ def main():
         year = args[2]
 
     if year:
-        # TASK 01
-        max_temperature(directory, year)
-        min_temperature(directory, year)
-        max_humidity(directory, year)
+        max_temp, max_temp_day = max_temperature(directory, year)
+        print(f"Highest : {max_temp}C on {max_temp_day}")
+        min_temp, min_temp_day = min_temperature(directory, year)
+        print(f"Lowest : {min_temp}C on {min_temp_day}")
+        max_hum, max_hum_day = max_humidity(directory, year)
+        print(f"Humidity : {max_hum}% on {max_hum_day}")
     else:
         print("No argument of year provided in the script.Kindly provide a valid year argument.")
         exit()
