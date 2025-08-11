@@ -1,4 +1,4 @@
-from Utils.calculate_reports import max_temperature, min_temperature, max_humidity
+from utils.calculate_reports import max_temperature, min_temperature, max_humidity
 
 
 class YearlyWeatherReport:
@@ -17,17 +17,18 @@ class YearlyWeatherReport:
 
     def maximum_temperature(self):
         self.max_temp, self.max_temp_day = max_temperature(self.file_path, self.year)
-        print(f"{self.max_temp}C on {self.max_temp_day}")
+        print(f"Highest: {self.max_temp}C on {self.max_temp_day}")
 
     def minimum_temperature(self):
         self.min_temp, self.min_temp_day = min_temperature(self.file_path, self.year)
-        print(f"{self.min_temp}C on {self.min_temp_day}")
+        print(f"Lowest: {self.min_temp}C on {self.min_temp_day}")
 
     def maximum_humidity(self):
         self.max_humidity, self.max_humidity_day = max_humidity(self.file_path, self.year)
-        print(f"{self.max_humidity}% on {self.max_humidity_day}")
+        print(f"Humidity: {self.max_humidity}% on {self.max_humidity_day}")
 
     def display(self):
         self.maximum_temperature()
         self.minimum_temperature()
         self.maximum_humidity()
+        print("\n")

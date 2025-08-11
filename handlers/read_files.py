@@ -19,8 +19,8 @@ class FileReader:
 
         return list(self.data)
 
-    @staticmethod
-    def read_single_file(file, data):
+    #@staticmethod
+    def read_single_file(self, file, data):
         with open(file.path, encoding="utf-8") as file:
             header = file.readline().strip().split(",")
 
@@ -28,9 +28,9 @@ class FileReader:
                 values = line.split(",")
                 row = {}
 
-                for i, column in enumerate(header):
-                    if i < len(values):
-                        row[column] = values[i]
+                for key, value in enumerate(header):
+                    if key < len(values):
+                        row[value] = values[key]
                 data.append(row)
 
         return list(data)
