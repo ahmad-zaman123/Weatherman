@@ -32,3 +32,10 @@ class YearlyWeatherReport:
         self.minimum_temperature()
         self.maximum_humidity()
         print("\n")
+
+    def generate_report(self, year, output_file):
+        with open(output_file, "a") as file:
+            file.write(f"---------- {year} -----------\n")
+            file.write(f"Highest: {self.max_temp}C on {self.max_temp_day}\n")
+            file.write(f"Lowest: {self.min_temp}C on {self.min_temp_day}\n")
+            file.write(f"Humidity: {self.max_humidity}% on {self.max_humidity_day}\n")

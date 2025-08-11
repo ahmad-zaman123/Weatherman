@@ -23,6 +23,7 @@ def main():
         for year in year:
             report = YearlyWeatherReport(files_path, year)
             report.display()
+            report.generate_report(year, "report.txt")
     else:
         print("No argument of year provided in the script.Kindly provide a valid year argument.")
         sys.exit()
