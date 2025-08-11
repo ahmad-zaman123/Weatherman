@@ -1,9 +1,11 @@
 from datetime import datetime
-from read_files import read_files
+
+from Classes.read_files import FileReader
 
 
 def max_temperature(file_path, year):
-    data = list(read_files(file_path, year))
+    file = FileReader(file_path, year)
+    data = file.read_files()
     max_temp = None
     day_format = "%Y-%m-%d"
     day = None
@@ -17,10 +19,12 @@ def max_temperature(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
+
     return max_temp, temp_day
 
 def min_temperature(file_path, year):
-    data = list(read_files(file_path, year))
+    file = FileReader(file_path, year)
+    data = file.read_files()
     min_temp = None
     day_format = "%Y-%m-%d"
     day = None
@@ -34,10 +38,12 @@ def min_temperature(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     temp_day = day.strftime("%B %d")
+
     return min_temp, temp_day
 
 def max_humidity(file_path, year):
-    data = list(read_files(file_path, year))
+    file = FileReader(file_path, year)
+    data = file.read_files()
     max_hum = None
     day_format = "%Y-%m-%d"
     day = None
@@ -51,4 +57,5 @@ def max_humidity(file_path, year):
                 day = datetime.strptime(data[index]["PKT"], day_format)
 
     hum_day = day.strftime("%B %d")
+
     return max_hum, hum_day
