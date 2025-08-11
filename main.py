@@ -8,12 +8,12 @@ def main():
     args = sys.argv[1:]
     if not args:
         print("No arguments provided.")
-        sys.exit()
+        exit()
 
     files_path = args[0]
     if not os.path.exists(files_path):
         print("Directory not found.")
-        sys.exit()
+        exit()
 
     year = None
     if len(args) >= 3 and args[1] == "-e":
@@ -26,7 +26,7 @@ def main():
             report.generate_report(year, "report.txt")
     else:
         print("No argument of year provided in the script.Kindly provide a valid year argument.")
-        sys.exit()
+        exit()
 
 
 if __name__ == "__main__":

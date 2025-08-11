@@ -18,3 +18,35 @@ Humidity: 100% on February 11
 Highest: 32C on March 30
 Lowest: -4C on February 08
 Humidity: 100% on April 13
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2006 -----------
+Highest: 40C on July 12
+Lowest: 0C on December 26
+Humidity: 100% on August 03
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2006 -----------
+Highest: 40C on July 12
+Lowest: 0C on December 26
+Humidity: 100% on August 03
+---------- 2007 -----------
+Highest: 44C on November 04
+Lowest: -1C on February 22
+Humidity: 100% on February 11
+---------- 2008 -----------
+Highest: 32C on March 30
+Lowest: -4C on February 08
+Humidity: 100% on April 13

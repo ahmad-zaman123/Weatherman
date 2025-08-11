@@ -13,12 +13,11 @@ class FileReader:
         with os.scandir(self.file_path) as folder:
             for file in folder:
                 if file.is_file() and file.name.endswith(".txt") and self.year in file.name:
-                    self.data = self.read_single_file(file, self.data)
+                    self.data = self.read_single_file(file)
 
         return list(self.data)
 
-    #@staticmethod
-    def read_single_file(self, file, data):
+    def read_single_file(self, file):
         with open(file.path, encoding="utf-8") as file:
             header = file.readline().strip().split(",")
 
@@ -29,11 +28,11 @@ class FileReader:
                 for key, value in enumerate(header):
                     if key < len(values):
                         row[value] = values[key]
-                data.append(row)
+                self.data.append(row)
 
-        return list(data)
+        return list(self.data)
 
     def valid_year(self):
         if int(self.year) < 2004 or int(self.year) > 2016:
             print("Year must be between 2004 and 2016")
-            exit(0)
+            exit()
