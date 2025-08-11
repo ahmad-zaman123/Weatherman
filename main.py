@@ -1,7 +1,7 @@
 import os
 import sys
 
-from Classes.yearly_weather_report import YearlyWeatherReport
+from Handlers.yearly_weather_report import YearlyWeatherReport
 
 
 def main():

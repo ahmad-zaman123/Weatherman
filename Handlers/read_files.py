@@ -1,0 +1,36 @@
+import os
+
+
+class FileReader:
+    def __init__(self, file_path, year):
+        self.file_path = file_path
+        self.year = year
+        self.data = []
+
+    def read_files(self):
+        if int(self.year) < 2004 or int(self.year) > 2016:
+            print("Year must be between 2004 and 2016")
+            exit(0)
+
+        with os.scandir(self.file_path) as folder:
+            for file in folder:
+                if file.is_file() and file.name.endswith(".txt") and self.year in file.name:
+                    self.data = self.read_single_file(file, self.data)
+
+        return list(self.data)
+
+    @staticmethod
+    def read_single_file(file, data):
+        with open(file.path, encoding="utf-8") as file:
+            header = file.readline().strip().split(",")
+
+            for line in file:
+                values = line.split(",")
+                row = {}
+
+                for i, column in enumerate(header):
+                    if i < len(values):
+                        row[column] = values[i]
+                data.append(row)
+
+        return list(data)

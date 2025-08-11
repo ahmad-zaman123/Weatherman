@@ -1,14 +1,17 @@
-from Functions.calculate_reports import max_temperature, min_temperature, max_humidity
+from Utils.calculate_reports import max_temperature, min_temperature, max_humidity
 
 
 class YearlyWeatherReport:
     def __init__(self, file_path, year):
         self.file_path = file_path
         self.year = year
+
         self.max_temp = None
         self.max_temp_day = None
+
         self.min_temp = None
         self.min_temp_day = None
+
         self.max_humidity = None
         self.max_humidity_day = None
 
