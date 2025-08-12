@@ -3,26 +3,32 @@ from datetime import datetime
 from handlers.read_files import FileReader
 
 
-def max_temperature(file_path, year):
+def calculate_max_temperature(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
+
     attribute = "Max TemperatureC"
+    max_temp, temp_day = get_weather_extremes(data, attribute)
 
-    return get_weather_extremes(data, attribute)
+    return f"Highest: {max_temp}C on {temp_day}"
 
-def min_temperature(file_path, year):
+def calculate_min_temperature(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
+
     attribute = "Min TemperatureC"
+    min_temp, temp_day = get_weather_extremes(data, attribute)
 
-    return get_weather_extremes(data, attribute)
+    return f"Lowest: {min_temp}C on {temp_day}"
 
-def max_humidity(file_path, year):
+def calculate_max_humidity(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
-    attribute = "Max Humidity"
 
-    return get_weather_extremes(data, attribute)
+    attribute = "Max Humidity"
+    max_hum, hum_day = get_weather_extremes(data, attribute)
+
+    return f"Humidity: {max_hum}% on {hum_day}"
 
 def get_weather_extremes(data, attribute):
     day_format = "%Y-%m-%d"

@@ -18,3 +18,7 @@ Humidity: 100% on August 06
 Highest: 32C on June 21
 Lowest: -4C on February 14
 Humidity: 100% on April 21
+---------- 2014 -----------
+Highest: 30C on July 04
+Lowest: -9C on January 01
+Humidity: 100% on February 03

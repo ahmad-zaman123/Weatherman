@@ -1,4 +1,4 @@
-from utils.calculate_reports import max_temperature, min_temperature, max_humidity
+from utils.calculate_reports import calculate_max_temperature, calculate_min_temperature, calculate_max_humidity
 
 
 class YearlyWeatherReport:
@@ -15,27 +15,26 @@ class YearlyWeatherReport:
         self.max_humidity = None
         self.max_humidity_day = None
 
-    def maximum_temperature(self):
-        self.max_temp, self.max_temp_day = max_temperature(self.file_path, self.year)
-        print(f"Highest: {self.max_temp}C on {self.max_temp_day}")
+    def get_maximum_temperature(self):
+        return calculate_max_temperature(self.file_path, self.year)
 
-    def minimum_temperature(self):
-        self.min_temp, self.min_temp_day = min_temperature(self.file_path, self.year)
-        print(f"Lowest: {self.min_temp}C on {self.min_temp_day}")
+    def get_minimum_temperature(self):
+        return calculate_min_temperature(self.file_path, self.year)
 
-    def maximum_humidity(self):
-        self.max_humidity, self.max_humidity_day = max_humidity(self.file_path, self.year)
-        print(f"Humidity: {self.max_humidity}% on {self.max_humidity_day}")
+    def get_maximum_humidity(self):
+        return calculate_max_humidity(self.file_path, self.year)
 
     def display(self):
-        self.maximum_temperature()
-        self.minimum_temperature()
-        self.maximum_humidity()
+        print(self.get_maximum_temperature())
+        print(self.get_minimum_temperature())
+        print(self.get_maximum_humidity())
         print("\n")
 
     def generate_report(self, year, output_file):
         with open(output_file, "a") as file:
             file.write(f"---------- {year} -----------\n")
-            file.write(f"Highest: {self.max_temp}C on {self.max_temp_day}\n")
-            file.write(f"Lowest: {self.min_temp}C on {self.min_temp_day}\n")
-            file.write(f"Humidity: {self.max_humidity}% on {self.max_humidity_day}\n")
+
+            file.write(f"{self.get_maximum_temperature()}\n")
+            file.write(f"{self.get_minimum_temperature()}\n")
+            file.write(f"{self.get_maximum_humidity()}\n")
+

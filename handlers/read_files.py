@@ -8,7 +8,7 @@ class FileReader:
         self.data = []
 
     def read_files(self):
-        self.valid_year()
+        self.validate_year()
 
         with os.scandir(self.file_path) as folder:
             for file in folder:
@@ -32,7 +32,7 @@ class FileReader:
 
         return self.data
 
-    def valid_year(self):
+    def validate_year(self):
         if int(self.year) < 2004 or int(self.year) > 2016:
             print("Year must be between 2004 and 2016")
             exit()
