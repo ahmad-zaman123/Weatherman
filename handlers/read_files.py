@@ -15,7 +15,7 @@ class FileReader:
                 if file.is_file() and file.name.endswith(".txt") and self.year in file.name:
                     self.data = self.read_single_file(file)
 
-        return list(self.data)
+        return self.data
 
     def read_single_file(self, file):
         with open(file.path, encoding="utf-8") as file:
@@ -30,7 +30,7 @@ class FileReader:
                         row[value] = values[key]
                 self.data.append(row)
 
-        return list(self.data)
+        return self.data
 
     def valid_year(self):
         if int(self.year) < 2004 or int(self.year) > 2016:
