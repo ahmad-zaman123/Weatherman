@@ -30,3 +30,51 @@ Humidity: 98% on July 10
 Highest: 29C on June 04
 Lowest: 0C on December 17
 Humidity: 100% on December 16
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
+---------- 2005 -----------
+Highest: 32C on June 18
+Lowest: 4C on December 01
+Humidity: 98% on July 10

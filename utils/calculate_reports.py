@@ -6,56 +6,38 @@ from handlers.read_files import FileReader
 def max_temperature(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
+    attribute = "Max TemperatureC"
 
-    max_temp = None
-    day_format = "%Y-%m-%d"
-    day = None
-
-    for index in range(len(data)):
-        if data[index]["Max TemperatureC"] == "":
-            continue
-        elif max_temp is None or max_temp < int(data[index]["Max TemperatureC"]):
-            max_temp = int(data[index]["Max TemperatureC"])
-            day = datetime.strptime(data[index]["PKT"], day_format)
-
-    temp_day = day.strftime("%B %d")
-
-    return max_temp, temp_day
+    return get_weather_extremes(data, attribute)
 
 def min_temperature(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
+    attribute = "Min TemperatureC"
 
-    min_temp = None
-    day_format = "%Y-%m-%d"
-    day = None
-
-    for index in range(len(data)):
-        if data[index]["Min TemperatureC"] == "":
-            continue
-        elif min_temp is None or min_temp > int(data[index]["Min TemperatureC"]):
-            min_temp = int(data[index]["Min TemperatureC"])
-            day = datetime.strptime(data[index]["PKT"], day_format)
-
-    temp_day = day.strftime("%B %d")
-
-    return min_temp, temp_day
+    return get_weather_extremes(data, attribute)
 
 def max_humidity(file_path, year):
     file = FileReader(file_path, year)
     data = file.read_files()
+    attribute = "Max Humidity"
 
-    max_hum = None
+    return get_weather_extremes(data, attribute)
+
+def get_weather_extremes(data, attribute):
     day_format = "%Y-%m-%d"
     day = None
+    temp = None
 
-    for index in range(len(data)):
-        if data[index]["Max Humidity"] == "":
+    compare = max if "Max" in attribute else min
+    for row in data:
+        if row[attribute] == "":
             continue
-        elif max_hum is None or max_hum < int(data[index]["Max Humidity"]):
-            max_hum = int(data[index]["Max Humidity"])
-            day = datetime.strptime(data[index]["PKT"], day_format)
+        value = int(row[attribute])
+        if temp is None or compare(temp, value) != temp:
+            temp = value
+            day = datetime.strptime(row["PKT"], day_format)
 
-    hum_day = day.strftime("%B %d")
+    temp_day = day.strftime("%B %d")
 
-    return max_hum, hum_day
+    return temp, temp_day
