@@ -1,32 +1,33 @@
-import os
 import sys
+import os
 
-from handlers.yearly_weather_report import YearlyWeatherReport
+from handlers.monthly_reports import MonthlyWeatherReport
 
 
 def main():
     args = sys.argv[1:]
     if not args:
-        print("No arguments provided.")
+        print("Arguments Not Provided.Kindly Provide Arguments")
         exit()
 
-    files_path = args[0]
-    if not os.path.exists(files_path):
-        print("Directory not found.")
+    file_path = args[0]
+    if not os.path.isdir(file_path):
+        print("Directory Not Found.")
         exit()
 
     year = None
-    if len(args) >= 3 and args[1] == "-e":
-        year = args[2:]
-
-    if year:
-        for year in year:
-            report = YearlyWeatherReport(files_path, year)
-            report.display()
-            report.generate_report(year, "report.txt")
+    month = None
+    if len(args) >= 3 and args[1] == "-a":
+        arguments = args[2:]
+        for arg in arguments:
+            if "/" in arg:
+                year, month = arg.split("/")
+                report = MonthlyWeatherReport(file_path, year, month)
+                report.display()
+                report.generate_report(year, month, "report.txt")
         print("Report generated.")
     else:
-        print("No argument of year provided in the script.Kindly provide a valid year argument.")
+        print("Year or Month Not Provided.Kindly Provide Arguments")
         exit()
 
 
