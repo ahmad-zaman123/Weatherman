@@ -1,6 +1,7 @@
 import os
 
 from utils.read_single_file import read_single_file
+from utils.constants import MONTH_MAP
 
 
 class YearlyFileReader:
@@ -24,6 +25,7 @@ class YearlyFileReader:
             print("Year must be between 2004 and 2016")
             exit()
 
+FLAG = False
 
 class MonthlyFileReader:
     def __init__(self, file_path, year, month):
@@ -34,17 +36,14 @@ class MonthlyFileReader:
 
     def read_files(self):
         self.validate_year_month()
-        month_dict = {"1" : "Jan", "2" : "Feb", "3" : "Mar", "4" : "Apr", "5" : "May", "6" : "Jun",
-                      "7" : "Jul", "8" : "Aug", "9" : "Sep", "10" : "Oct", "11" : "Nov", "12" : "Dec"}
-        flag = False
 
         with os.scandir(self.file_path) as folder:
             for file in folder:
-                if file.is_file() and file.name.endswith(".txt") and self.year in file.name and month_dict[self.month] in file.name:
+                if file.is_file() and file.name.endswith(".txt") and self.year in file.name and MONTH_MAP[self.month] in file.name:
                     self.data = read_single_file(self.data, file)
-                    flag = True
+                    FLAG = True
 
-        if not flag:
+        if not FLAG:
             print("Data not Found!")
             exit(0)
 
