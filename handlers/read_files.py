@@ -1,7 +1,31 @@
 import os
 
+from utils.read_single_file import read_single_file
 
-class FileReader:
+
+class YearlyFileReader:
+    def __init__(self, file_path, year):
+        self.file_path = file_path
+        self.year = year
+        self.data = []
+
+    def read_files(self):
+        self.validate_year()
+
+        with os.scandir(self.file_path) as folder:
+            for file in folder:
+                if file.is_file() and file.name.endswith(".txt") and self.year in file.name:
+                    self.data = read_single_file(self.data, file)
+
+        return self.data
+
+    def validate_year(self):
+        if int(self.year) < 2004 or int(self.year) > 2016:
+            print("Year must be between 2004 and 2016")
+            exit()
+
+
+class MonthlyFileReader:
     def __init__(self, file_path, year, month):
         self.file_path = file_path
         self.year = year
@@ -17,26 +41,12 @@ class FileReader:
         with os.scandir(self.file_path) as folder:
             for file in folder:
                 if file.is_file() and file.name.endswith(".txt") and self.year in file.name and month_dict[self.month] in file.name:
-                    self.data = self.read_single_file(file)
+                    self.data = read_single_file(self.data, file)
                     flag = True
 
         if not flag:
             print("Data not Found!")
             exit(0)
-
-        return self.data
-
-    def read_single_file(self, file):
-        with open(file.path, encoding="utf-8") as file:
-            header = file.readline().strip().split(",")
-            for line in file:
-                values = line.split(",")
-                row = {}
-
-                for key, value in enumerate(header):
-                    if key < len(values):
-                        row[value] = values[key]
-                self.data.append(row)
 
         return self.data
 
