@@ -1,5 +1,4 @@
 import os
-from calendar import month
 
 from utils.read_single_file import read_single_file
 from utils.constants import MONTH_MAP
