@@ -1,10 +1,10 @@
 from datetime import datetime
 
-from handlers.read_files import YearlyFileReader, MonthlyFileReader
+from handlers.read_files import FileReader
 
 
 def calculate_avg_highest_temperature(file_path, year, month):
-    file = MonthlyFileReader(file_path, year, month)
+    file = FileReader(file_path, year, month)
     data = file.read_files()
 
     attribute = "Max TemperatureC"
@@ -13,7 +13,7 @@ def calculate_avg_highest_temperature(file_path, year, month):
     return f"Highest Average : {max_avg}C"
 
 def calculate_avg_lowest_temperature(file_path, year, month):
-    file = MonthlyFileReader(file_path, year, month)
+    file = FileReader(file_path, year, month)
     data = file.read_files()
 
     attribute = "Min TemperatureC"
@@ -22,7 +22,7 @@ def calculate_avg_lowest_temperature(file_path, year, month):
     return f"Lowest Average : {min_avg}C"
 
 def calculate_avg_mean_humidity(file_path, year, month):
-    file = MonthlyFileReader(file_path, year, month)
+    file = FileReader(file_path, year, month)
     data = file.read_files()
 
     attribute = " Mean Humidity"
@@ -46,7 +46,7 @@ def get_weather_average(data, attribute):
     return average
 
 def calculate_max_temperature(file_path, year):
-    file = YearlyFileReader(file_path, year)
+    file = FileReader(file_path, year, None)
     data = file.read_files()
 
     attribute = "Max TemperatureC"
@@ -55,7 +55,7 @@ def calculate_max_temperature(file_path, year):
     return f"Highest: {max_temp}C on {temp_day}"
 
 def calculate_min_temperature(file_path, year):
-    file = YearlyFileReader(file_path, year)
+    file = FileReader(file_path, year, None)
     data = file.read_files()
 
     attribute = "Min TemperatureC"
@@ -64,7 +64,7 @@ def calculate_min_temperature(file_path, year):
     return f"Lowest: {min_temp}C on {temp_day}"
 
 def calculate_max_humidity(file_path, year):
-    file = YearlyFileReader(file_path, year)
+    file = FileReader(file_path, year, None)
     data = file.read_files()
 
     attribute = "Max Humidity"
