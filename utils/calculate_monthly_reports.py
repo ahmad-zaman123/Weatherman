@@ -1,4 +1,4 @@
-from handlers.read_files import FileReader
+from handlers.read_monthly_files import FileReader
 
 
 def calculate_avg_highest_temperature(file_path, year, month):
@@ -43,3 +43,5 @@ def get_weather_average(data, attribute):
     average = int(total_temp / total_days)
 
     return average
+
+

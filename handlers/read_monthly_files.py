@@ -16,10 +16,9 @@ class FileReader:
 
         with os.scandir(self.file_path) as folder:
             for file in folder:
-                if file.is_file() and file.name.endswith(".txt"):
-                    if self.year in file.name and month_dict[self.month] in file.name:
-                        self.data = self.read_single_file(file)
-                        flag = True
+                if file.is_file() and file.name.endswith(".txt") and self.year in file.name and month_dict[self.month] in file.name:
+                    self.data = self.read_single_file(file)
+                    flag = True
 
         if not flag:
             print("Data not Found!")

@@ -18,3 +18,7 @@ Average Mean Humidity: 73%
 Highest Average : 19C
 Lowest Average : 10C
 Average Mean Humidity: 51%
+---------- 2004 -----------
+Highest: 29C on June 04
+Lowest: 0C on December 17
+Humidity: 100% on December 16
