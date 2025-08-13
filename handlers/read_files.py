@@ -1,10 +1,5 @@
 import os
 
-from utils.read_single_file import read_single_file
-from utils.constants import MONTH_MAP
-
-
-FLAG = False
 
 class FileReader:
     def __init__(self, file_path, year, month):
@@ -20,18 +15,13 @@ class FileReader:
             self.validate_month()
 
         with os.scandir(self.file_path) as folder:
-            for file in folder:
-                if file.is_file() and file.name.endswith(".txt") and self.year in file.name:
-                    if self.month is not None and MONTH_MAP[self.month] in file.name:
-                        self.data = read_single_file(self.data, file)
-                        FLAG = True
-                    else:
-                        self.data = read_single_file(self.data, file)
+            if self.month is not None:
+                from utils.utils import read_year_month
+                self.data = read_year_month(folder, self.data, self.year, self.month)
 
-        if self.month is not None:
-            if not FLAG:
-                print("Data not Found!")
-                exit()
+            else:
+                from utils.utils import read_year
+                self.data = read_year(folder, self.data, self.year, self.month)
 
         return self.data
 

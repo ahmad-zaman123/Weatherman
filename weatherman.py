@@ -1,7 +1,8 @@
 import sys
 import os
 
-from handlers.weather_report import YearlyWeatherReport, MonthlyWeatherReport
+from handlers.weather_report import WeatherReport
+from utils.utils import make_year_report, make_month_report
 
 
 def main():
@@ -15,26 +16,20 @@ def main():
         print("Path does not exist.")
         exit()
 
-    year = None
     month = None
 
     if len(args) >= 3 and args[1] == "-e":
-        year = args[2:]
-        for year in year:
-            report = YearlyWeatherReport(file_path, year)
-            report.display()
-            report.generate_report(year, "report.txt")
+        years = args[2:]
+
+        make_year_report(file_path, years, month)
         print("Report generated.")
 
     elif len(args) >= 3 and args[1] == "-a":
         arguments = args[2:]
-        for arg in arguments:
-            if "/" in arg:
-                year, month = arg.split("/")
-                report = MonthlyWeatherReport(file_path, year, month)
-                report.display()
-                report.generate_report(year, month, "report.txt")
+
+        make_month_report(file_path, arguments)
         print("Report generated.")
+
     else:
         print("Year or Month Not Provided.Kindly Provide Arguments")
         exit()

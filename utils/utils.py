@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from handlers.read_files import FileReader
+from constants import MONTH_MAP
 
 
 def calculate_avg_highest_temperature(file_path, year, month):
@@ -89,3 +90,66 @@ def get_weather_extremes(data, attribute):
     temp_day = day.strftime("%B %d")
 
     return temp, temp_day
+
+def read_all_files(data, file, year, month):
+    if file.is_file() and file.name.endswith(".txt") and year in file.name:
+        if month is not None and MONTH_MAP[month] in file.name:
+            data = read_single_file(data, file)
+        else:
+            data = read_single_file(data, file)
+
+    return data
+
+def read_single_file(data, file):
+    with open(file.path, encoding="utf-8") as file:
+        header = file.readline().strip().split(",")
+
+        for line in file:
+            values = line.split(",")
+            row = {}
+
+            for key, value in enumerate(header):
+                if key < len(values):
+                    row[value] = values[key]
+            data.append(row)
+
+    return data
+
+def make_year_report(file_path, years, month):
+    for year in years:
+        from handlers.weather_report import WeatherReport
+        report = WeatherReport(file_path, year, month)
+        report.display_yearly_report()
+        report.generate_report(year, "report.txt")
+
+def make_month_report(file_path, arguments):
+    for arg in arguments:
+        if "/" in arg:
+            year, month = arg.split("/")
+            from handlers.weather_report import WeatherReport
+            report = WeatherReport(file_path, year, month)
+
+            report.display_monthly_report()
+            report.generate_report(year, month, "report.txt")
+
+def read_year_month(folder, data, year, month):
+    FLAG = False
+    for file in folder:
+        if file.is_file() and file.name.endswith(".txt") and year in file.name and MONTH_MAP[month] in file.name:
+            data = read_single_file(data, file)
+
+            FLAG = True
+            break
+
+    if not FLAG:
+        print("Data not Found!")
+        exit()
+
+    return data
+
+def read_year(folder, data, year, month):
+    for file in folder:
+        if file.is_file() and file.name.endswith(".txt") and month is None and year in file.name:
+            data = read_single_file(data, file)
+
+    return data
