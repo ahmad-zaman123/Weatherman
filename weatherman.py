@@ -1,7 +1,6 @@
 import sys
 import os
 
-from handlers.weather_report import WeatherReport
 from utils.utils import make_year_report, make_month_report
 
 
@@ -20,14 +19,16 @@ def main():
 
     if len(args) >= 3 and args[1] == "-e":
         years = args[2:]
+        arg_list = [file_path, years, month]
 
-        make_year_report(file_path, years, month)
+        make_year_report(arg_list)
         print("Report generated.")
 
     elif len(args) >= 3 and args[1] == "-a":
         arguments = args[2:]
+        arg_list = [file_path, arguments]
 
-        make_month_report(file_path, arguments)
+        make_month_report(arg_list)
         print("Report generated.")
 
     else:

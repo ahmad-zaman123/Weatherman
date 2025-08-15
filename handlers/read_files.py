@@ -2,10 +2,8 @@ import os
 
 
 class FileReader:
-    def __init__(self, file_path, year, month):
-        self.file_path = file_path
-        self.year = year
-        self.month = month
+    def __init__(self, arg_list):
+        self.file_path, self.year, self.month = arg_list
         self.data = []
 
     def read_files(self):
@@ -15,13 +13,14 @@ class FileReader:
             self.validate_month()
 
         with os.scandir(self.file_path) as folder:
+            arg_list = [folder, self.data, self.year, self.month]
             if self.month is not None:
                 from utils.utils import read_year_month
-                self.data = read_year_month(folder, self.data, self.year, self.month)
+                self.data = read_year_month(arg_list)
 
             else:
                 from utils.utils import read_year
-                self.data = read_year(folder, self.data, self.year, self.month)
+                self.data = read_year(arg_list)
 
         return self.data
 

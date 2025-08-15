@@ -3,28 +3,26 @@ calculate_avg_lowest_temperature, calculate_avg_highest_temperature, calculate_a
 
 
 class WeatherReport:
-    def __init__(self, file_path, year, month):
-        self.file_path = file_path
-        self.year = year
-        self.month = month
+    def __init__(self, arg_list):
+        self.arg_list = arg_list
 
     def get_maximum_temperature(self):
-        return calculate_max_temperature(self.file_path, self.year)
+        return calculate_max_temperature(self.arg_list)
 
     def get_minimum_temperature(self):
-        return calculate_min_temperature(self.file_path, self.year)
+        return calculate_min_temperature(self.arg_list)
 
     def get_maximum_humidity(self):
-        return calculate_max_humidity(self.file_path, self.year)
+        return calculate_max_humidity(self.arg_list)
 
     def get_avg_highest_temperature(self):
-        return calculate_avg_highest_temperature(self.file_path, self.year, self.month)
+        return calculate_avg_highest_temperature(self.arg_list)
 
     def get_avg_lowest_temperature(self):
-        return calculate_avg_lowest_temperature(self.file_path, self.year, self.month)
+        return calculate_avg_lowest_temperature(self.arg_list)
 
     def get_avg_mean_humidity(self):
-        return calculate_avg_mean_humidity(self.file_path, self.year, self.month)
+        return calculate_avg_mean_humidity(self.arg_list)
 
     def display_yearly_report(self):
         print(self.get_maximum_temperature())

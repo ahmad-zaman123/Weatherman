@@ -4,8 +4,8 @@ from handlers.read_files import FileReader
 from constants import MONTH_MAP
 
 
-def calculate_avg_highest_temperature(file_path, year, month):
-    file = FileReader(file_path, year, month)
+def calculate_avg_highest_temperature(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = "Max TemperatureC"
@@ -13,8 +13,8 @@ def calculate_avg_highest_temperature(file_path, year, month):
 
     return f"Highest Average : {max_avg}C"
 
-def calculate_avg_lowest_temperature(file_path, year, month):
-    file = FileReader(file_path, year, month)
+def calculate_avg_lowest_temperature(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = "Min TemperatureC"
@@ -22,8 +22,8 @@ def calculate_avg_lowest_temperature(file_path, year, month):
 
     return f"Lowest Average : {min_avg}C"
 
-def calculate_avg_mean_humidity(file_path, year, month):
-    file = FileReader(file_path, year, month)
+def calculate_avg_mean_humidity(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = " Mean Humidity"
@@ -46,8 +46,8 @@ def get_weather_average(data, attribute):
 
     return average
 
-def calculate_max_temperature(file_path, year):
-    file = FileReader(file_path, year, None)
+def calculate_max_temperature(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = "Max TemperatureC"
@@ -55,8 +55,8 @@ def calculate_max_temperature(file_path, year):
 
     return f"Highest: {max_temp}C on {temp_day}"
 
-def calculate_min_temperature(file_path, year):
-    file = FileReader(file_path, year, None)
+def calculate_min_temperature(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = "Min TemperatureC"
@@ -64,8 +64,8 @@ def calculate_min_temperature(file_path, year):
 
     return f"Lowest: {min_temp}C on {temp_day}"
 
-def calculate_max_humidity(file_path, year):
-    file = FileReader(file_path, year, None)
+def calculate_max_humidity(arg_list):
+    file = FileReader(arg_list)
     data = file.read_files()
 
     attribute = "Max Humidity"
@@ -91,15 +91,6 @@ def get_weather_extremes(data, attribute):
 
     return temp, temp_day
 
-def read_all_files(data, file, year, month):
-    if file.is_file() and file.name.endswith(".txt") and year in file.name:
-        if month is not None and MONTH_MAP[month] in file.name:
-            data = read_single_file(data, file)
-        else:
-            data = read_single_file(data, file)
-
-    return data
-
 def read_single_file(data, file):
     with open(file.path, encoding="utf-8") as file:
         header = file.readline().strip().split(",")
@@ -115,25 +106,34 @@ def read_single_file(data, file):
 
     return data
 
-def make_year_report(file_path, years, month):
+def make_year_report(arg_list):
+    file_path, years, month = arg_list
+
     for year in years:
         from handlers.weather_report import WeatherReport
-        report = WeatherReport(file_path, year, month)
-        report.display_yearly_report()
-        report.generate_report(year, "report.txt")
+        arg_list = [file_path, year, month]
 
-def make_month_report(file_path, arguments):
+        report = WeatherReport(arg_list)
+        report.display_yearly_report()
+        report.generate_yearly_report(year, "report.txt")
+
+def make_month_report(arg_list):
+    file_path, arguments = arg_list
     for arg in arguments:
+
         if "/" in arg:
             year, month = arg.split("/")
             from handlers.weather_report import WeatherReport
-            report = WeatherReport(file_path, year, month)
+            arg_list = [file_path, year, month]
 
+            report = WeatherReport(arg_list)
             report.display_monthly_report()
-            report.generate_report(year, month, "report.txt")
+            report.generate_monthly_report(year, month, "report.txt")
 
-def read_year_month(folder, data, year, month):
+def read_year_month(arg_list):
+    folder, data, year, month = arg_list
     FLAG = False
+
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and year in file.name and MONTH_MAP[month] in file.name:
             data = read_single_file(data, file)
@@ -147,7 +147,9 @@ def read_year_month(folder, data, year, month):
 
     return data
 
-def read_year(folder, data, year, month):
+def read_year(arg_list):
+    folder, data, year, month = arg_list
+
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and month is None and year in file.name:
             data = read_single_file(data, file)
