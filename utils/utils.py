@@ -110,6 +110,7 @@ def make_year_report(arg_list):
     file_path, years, month = arg_list
 
     for year in years:
+        # importing WeatherReport class here due to circular import issues
         from handlers.weather_report import WeatherReport
         arg_list = [file_path, year, month]
 
@@ -123,6 +124,7 @@ def make_month_report(arg_list):
 
         if "/" in arg:
             year, month = arg.split("/")
+            # importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
             arg_list = [file_path, year, month]
 
