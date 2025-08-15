@@ -4,34 +4,10 @@ from handlers.read_files import FileReader
 from constants import MONTH_MAP
 
 
-def calculate_avg_highest_temperature(arg_list):
+def get_weather_average(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
 
-    attribute = "Max TemperatureC"
-    max_avg = get_weather_average(data, attribute)
-
-    return f"Highest Average : {max_avg}C"
-
-def calculate_avg_lowest_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
-
-    attribute = "Min TemperatureC"
-    min_avg = get_weather_average(data, attribute)
-
-    return f"Lowest Average : {min_avg}C"
-
-def calculate_avg_mean_humidity(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
-
-    attribute = " Mean Humidity"
-    mean_avg = get_weather_average(data, attribute)
-
-    return f"Average Mean Humidity: {mean_avg}%"
-
-def get_weather_average(data, attribute):
     total_temp = 0
     total_days = 0
 
@@ -44,36 +20,19 @@ def get_weather_average(data, attribute):
 
     average = int(total_temp / total_days)
 
-    return average
+    if attribute == "Max TemperatureC":
+        return f"Highest Average : {average}C"
+    elif attribute == "Min TemperatureC":
+        return f"Lowest Average : {average}C"
+    elif attribute == " Mean Humidity":
+        return f"Average Mean Humidity: {average}%"
+    else :
+        return None
 
-def calculate_max_temperature(arg_list):
+def get_weather_extremes(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
 
-    attribute = "Max TemperatureC"
-    max_temp, temp_day = get_weather_extremes(data, attribute)
-
-    return f"Highest: {max_temp}C on {temp_day}"
-
-def calculate_min_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
-
-    attribute = "Min TemperatureC"
-    min_temp, temp_day = get_weather_extremes(data, attribute)
-
-    return f"Lowest: {min_temp}C on {temp_day}"
-
-def calculate_max_humidity(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
-
-    attribute = "Max Humidity"
-    max_hum, hum_day = get_weather_extremes(data, attribute)
-
-    return f"Humidity: {max_hum}% on {hum_day}"
-
-def get_weather_extremes(data, attribute):
     day_format = "%Y-%m-%d"
     day = None
     temp = None
@@ -89,7 +48,14 @@ def get_weather_extremes(data, attribute):
 
     temp_day = day.strftime("%B %d")
 
-    return temp, temp_day
+    if attribute == "Max TemperatureC":
+        return f"Highest: {temp}C on {temp_day}"
+    elif attribute == "Min TemperatureC":
+        return f"Lowest: {temp}C on {temp_day}"
+    elif attribute == "Max Humidity":
+        return f"Humidity: {temp}% on {temp_day}"
+    else :
+        return None
 
 def read_single_file(data, file):
     with open(file.path, encoding="utf-8") as file:
@@ -116,7 +82,7 @@ def make_year_report(arg_list):
 
         report = WeatherReport(arg_list)
         report.display_yearly_report()
-        report.generate_yearly_report(year, "report.txt")
+        report.generate_yearly_report("report.txt")
 
 def make_month_report(arg_list):
     file_path, arguments = arg_list
@@ -130,7 +96,7 @@ def make_month_report(arg_list):
 
             report = WeatherReport(arg_list)
             report.display_monthly_report()
-            report.generate_monthly_report(year, month, "report.txt")
+            report.generate_monthly_report("report.txt")
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list

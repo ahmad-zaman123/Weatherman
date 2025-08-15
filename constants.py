@@ -12,3 +12,10 @@ MONTH_MAP = {
     "11": "Nov",
     "12": "Dec"
 }
+
+WEATHER_MAP = {
+    "max_temp" : "Max TemperatureC",
+    "min_temp" : "Min TemperatureC",
+    "max_hum" : "Max Humidity",
+    "mean_hum" : " Mean Humidity"
+}
