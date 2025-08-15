@@ -134,16 +134,16 @@ def make_month_report(arg_list):
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list
-    FLAG = False
+    Flag = False
 
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and year in file.name and MONTH_MAP[month] in file.name:
             data = read_single_file(data, file)
 
-            FLAG = True
+            Flag = True
             break
 
-    if not FLAG:
+    if not Flag:
         print("Data not Found!")
         exit()
 
