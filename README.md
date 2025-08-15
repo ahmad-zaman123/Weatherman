@@ -23,7 +23,7 @@ A Python script to display the **highest temperature**, **lowest temperature**, 
 
 ## Weatherman — Monthly Averages Report
 
-A Python script to display the **average highest temperature**, **average lowest temperature**, and **average mean humidity** for a given year from weather data files.
+A Python script to display the **average highest temperature**, **average lowest temperature**, and **average mean humidity** for a given month from weather data files.
 
 **Download files from here** https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view
 ### Usage
