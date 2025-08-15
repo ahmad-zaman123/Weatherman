@@ -20,7 +20,7 @@ class FileReader:
                 self.data = read_year_month(arg_list)
 
             else:
-                # importing read_year_month function here due to circular import issues
+                # importing read_year function here due to circular import issues
                 from utils.utils import read_year
                 self.data = read_year(arg_list)
 
