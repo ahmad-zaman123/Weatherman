@@ -1,33 +1,8 @@
 from datetime import datetime
 
 from handlers.read_files import FileReader
-from constants import MONTH_MAP
+from constants import MONTH_MAP, WEATHER_ON_DAY_STRING
 
-
-def get_weather_average(arg_list, attribute):
-    file = FileReader(arg_list)
-    data = file.read_files()
-
-    total_temp = 0
-    total_days = 0
-
-    for row in data:
-        if row[attribute] == "":
-            continue
-        else:
-            total_temp += int(row[attribute])
-            total_days += 1
-
-    average = int(total_temp / total_days)
-
-    if attribute == "Max TemperatureC":
-        return f"Highest Average : {average}C"
-    elif attribute == "Min TemperatureC":
-        return f"Lowest Average : {average}C"
-    elif attribute == " Mean Humidity":
-        return f"Average Mean Humidity: {average}%"
-    else :
-        return None
 
 def get_weather_extremes(arg_list, attribute):
     file = FileReader(arg_list)
@@ -35,25 +10,50 @@ def get_weather_extremes(arg_list, attribute):
 
     day_format = "%Y-%m-%d"
     day = None
-    temp = None
+    weather_value = None
 
     compare = max if "Max" in attribute else min
     for row in data:
         if row[attribute] == "":
             continue
-        value = int(row[attribute])
-        if temp is None or compare(temp, value) != temp:
-            temp = value
+        current_value = int(row[attribute])
+        if weather_value is None or compare(weather_value, current_value) != weather_value:
+            weather_value = current_value
             day = datetime.strptime(row["PKT"], day_format)
 
-    temp_day = day.strftime("%B %d")
+    weather_day = day.strftime("%B %d")
 
     if attribute == "Max TemperatureC":
-        return f"Highest: {temp}C on {temp_day}"
+        return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(weather_value, weather_day)
     elif attribute == "Min TemperatureC":
-        return f"Lowest: {temp}C on {temp_day}"
+        return WEATHER_ON_DAY_STRING["MIN_TEMP"].format(weather_value, weather_day)
     elif attribute == "Max Humidity":
-        return f"Humidity: {temp}% on {temp_day}"
+        return WEATHER_ON_DAY_STRING["MAX_HUM"].format(weather_value, weather_day)
+    else :
+        return None
+
+def get_weather_average(arg_list, attribute):
+    file = FileReader(arg_list)
+    data = file.read_files()
+
+    total_weather_value = 0
+    total_days = 0
+
+    for row in data:
+        if row[attribute] == "":
+            continue
+        else:
+            total_weather_value += int(row[attribute])
+            total_days += 1
+
+    average = int(total_weather_value / total_days)
+
+    if attribute == "Max TemperatureC":
+        return WEATHER_ON_DAY_STRING["MAX_TEMP_AVG"].format(average)
+    elif attribute == "Min TemperatureC":
+        return WEATHER_ON_DAY_STRING["MIN_TEMP_AVG"].format(average)
+    elif attribute == " Mean Humidity":
+        return WEATHER_ON_DAY_STRING["MEAN_HUM_AVG"].format(average)
     else :
         return None
 
