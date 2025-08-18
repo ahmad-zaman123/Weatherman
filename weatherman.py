@@ -19,17 +19,16 @@ def main():
 
     if len(args) >= 3 and args[1] == "-e":
         years = args[2:]
+
         arg_list = [file_path, years, month]
-
         make_year_report(arg_list)
-        print("Report generated.")
 
-    elif len(args) >= 3 and args[1] == "-a":
+    elif len(args) >= 3 and (args[1] == "-a" or args[1] == "-c"):
         arguments = args[2:]
-        arg_list = [file_path, arguments]
+        special_arg = args[1]
 
+        arg_list = [file_path, arguments, special_arg]
         make_month_report(arg_list)
-        print("Report generated.")
 
     else:
         print("Year or Month Not Provided.Kindly Provide Arguments")

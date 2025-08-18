@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from handlers.read_files import FileReader
-from constants import MONTH_MAP, WEATHER_ON_DAY_STRING
+from constants import MONTH_MAP, WEATHER_ON_DAY_STRING, WEATHER_MAP
 
 
 def get_weather_extreme(arg_list, attribute):
@@ -45,6 +45,26 @@ def get_weather_average(arg_list, attribute):
     else :
         return None
 
+def make_weather_chart(arg_list):
+    file = FileReader(arg_list)
+    data = file.read_files()
+
+    day_format = "%Y-%m-%d"
+
+    report = [
+        WEATHER_ON_DAY_STRING["TEMP_BARS"].format(
+            datetime.strptime(row["PKT"], day_format).strftime("%d"),
+            "+" * int(row[temp]),
+            int(row[temp])
+        )
+
+        for row in data
+        if row[WEATHER_MAP["max_temp"]] != "" and row[WEATHER_MAP["min_temp"]] != ""
+        for temp in (WEATHER_MAP["max_temp"], WEATHER_MAP["min_temp"])
+    ]
+
+    return report
+
 def read_single_file(data, file):
     with open(file.path, encoding="utf-8") as file:
         header = file.readline().strip().split(",")
@@ -73,18 +93,24 @@ def make_year_report(arg_list):
         report.generate_yearly_report("report.txt")
 
 def make_month_report(arg_list):
-    file_path, arguments = arg_list
+    file_path, arguments, special_arg = arg_list
     for arg in arguments:
 
         if "/" in arg:
             year, month = arg.split("/")
-            # Importing WeatherReport class here due to circular import issues
+            # importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
-            arg_list = [file_path, year, month]
 
+            arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
-            report.display_monthly_report()
-            report.generate_monthly_report("report.txt")
+
+            if special_arg == "-a":
+                report.display_monthly_report()
+                report.generate_monthly_report("report.txt")
+
+            elif special_arg == "-c":
+                report.display_daily_chart()
+                report.generate_daily_report("report.txt")
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list

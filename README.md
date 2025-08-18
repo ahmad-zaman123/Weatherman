@@ -10,7 +10,7 @@ A Python script to display the **highest temperature**, **lowest temperature**, 
 
 ### Example:
 ```bash
-  python weatherman.py weather_files -e 2004 
+  python weatherman.py weather_files -e 2004
 ```
 
 ### Output:
@@ -43,3 +43,27 @@ A Python script to display the **average highest temperature**, **average lowest
   Average Mean Humidity: 53%
 ```
 
+
+## Weatherman — Daily Temperature Charts
+
+A Python script to display two horizontal bar charts. One for **highest temperature** and one for **lowest temperature**, for a given month from weather data files.
+
+**Download files from here** https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view
+### Usage
+```bash
+  python weatherman.py /path/to/files-dir -c YEAR/MONTH
+```
+
+### Example:
+```bash
+  python weatherman.py weather_files -c 2010/3 
+```
+
+### Output:
+```vbnet
+  March 2010
+  01   ++++++++ 8C 
+  01   +++++ 5C 
+  02   +++++++++++++++ 15C
+  02   ++++++++ 8C
+```
