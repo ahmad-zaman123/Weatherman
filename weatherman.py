@@ -1,7 +1,7 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report
+from utils.utils import make_year_report, make_month_report, make_daily_report
 
 
 def main():
@@ -16,23 +16,52 @@ def main():
         exit()
 
     month = None
+    years = []
+    months_avg = []
+    days_chart = []
+    index = 1
 
-    if len(args) >= 3 and args[1] == "-e":
-        years = args[2:]
-
-        arg_list = [file_path, years, month]
-        make_year_report(arg_list)
-
-    elif len(args) >= 3 and (args[1] == "-a" or args[1] == "-c"):
-        arguments = args[2:]
-        special_arg = args[1]
-
-        arg_list = [file_path, arguments, special_arg]
-        make_month_report(arg_list)
-
-    else:
-        print("Year or Month Not Provided.Kindly Provide Arguments")
+    if len(args) < 3:
+        print("Arguments Not Provided.Kindly Provide Arguments")
         exit()
+
+    while index < len(args):
+
+        if args[index] == "-e":
+            index += 1
+
+            while args[index] != "-a" and args[index] != "-c":
+                years.append(args[index])
+                index += 1
+                if index == len(args):
+                    break
+
+            years_list = [file_path, years, month]
+            make_year_report(years_list)
+
+        elif args[index] == "-a":
+            index += 1
+
+            while args[index] != "-e" and args[index] != "-c":
+                months_avg.append(args[index])
+                index += 1
+                if index == len(args):
+                    break
+
+            months_list = [file_path, months_avg]
+            make_month_report(months_list)
+
+        elif args[index] == "-c":
+            index += 1
+
+            while args[index] != "-e" and args[index] != "-a":
+                days_chart.append(args[index])
+                index += 1
+                if index == len(args):
+                    break
+
+            days_chart_list = [file_path, days_chart]
+            make_daily_report(days_chart_list)
 
 
 if __name__ == "__main__":

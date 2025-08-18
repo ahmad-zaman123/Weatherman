@@ -95,8 +95,7 @@ def make_year_report(arg_list):
         #report.generate_yearly_report("report.txt")
 
 def make_month_report(arg_list):
-    # special_arg is storing -a or -c so we can execute specific function on the basis of given script
-    file_path, arguments, special_arg = arg_list
+    file_path, arguments = arg_list
     for arg in arguments:
 
         if "/" in arg:
@@ -107,13 +106,25 @@ def make_month_report(arg_list):
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
 
-            if special_arg == "-a":
-                report.display_monthly_report()
-                #report.generate_monthly_report("report.txt")
+            report.display_monthly_report()
+            #report.generate_monthly_report("report.txt")
 
-            elif special_arg == "-c":
-                report.display_daily_chart()
-                #report.generate_daily_report("report.txt")
+
+def make_daily_report(arg_list):
+    file_path, arguments = arg_list
+    for arg in arguments:
+
+        if "/" in arg:
+            year, month = arg.split("/")
+            # importing WeatherReport class here due to circular import issues
+            from handlers.weather_report import WeatherReport
+
+            arg_list = [file_path, year, month]
+            report = WeatherReport(arg_list)
+
+            report.display_daily_chart()
+            # report.generate_daily_report("report.txt")
+
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list
@@ -127,7 +138,7 @@ def read_year_month(arg_list):
             break
 
     if not flag:
-        print("Data not Found!")
+        print("Data of this month is not available!")
         exit()
 
     return data
