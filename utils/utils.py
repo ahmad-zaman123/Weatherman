@@ -9,18 +9,15 @@ def get_weather_extremes(arg_list, attribute):
     data = file.read_files()
 
     day_format = "%Y-%m-%d"
-    day = None
-    weather_value = None
-
     compare = max if "Max" in attribute else min
-    for row in data:
-        if row[attribute] == "":
-            continue
-        current_value = int(row[attribute])
-        if weather_value is None or compare(weather_value, current_value) != weather_value:
-            weather_value = current_value
-            day = datetime.strptime(row["PKT"], day_format)
 
+    weather_row = compare(
+        (row for row in data if row[attribute] != ""),
+        key=lambda x: int(x[attribute])
+    )
+
+    weather_value = int(weather_row[attribute])
+    day = datetime.strptime(weather_row["PKT"], day_format)
     weather_day = day.strftime("%B %d")
 
     if attribute == "Max TemperatureC":
@@ -36,17 +33,8 @@ def get_weather_average(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
 
-    total_weather_value = 0
-    total_days = 0
-
-    for row in data:
-        if row[attribute] == "":
-            continue
-        else:
-            total_weather_value += int(row[attribute])
-            total_days += 1
-
-    average = int(total_weather_value / total_days)
+    weather_values = [int(row[attribute]) for row in data if row[attribute] != ""]
+    average = int(sum(weather_values) / len(weather_values)) if weather_values else None
 
     if attribute == "Max TemperatureC":
         return WEATHER_ON_DAY_STRING["MAX_TEMP_AVG"].format(average)
