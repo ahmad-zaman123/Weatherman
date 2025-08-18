@@ -11,18 +11,18 @@ class FileReader:
         with os.scandir(self.file_path) as folder:
             arg_list = [folder, self.data, self.year, self.month]
 
-            # executing this if month value is present in script
+            # Executing this if month value is present in script
             if self.month is not None:
                 self.validate_month()
 
-                # importing read_year_month function here due to circular import issues
+                # Importing read_year_month function here due to circular import issues
                 from utils.utils import read_year_month
                 self.data = read_year_month(arg_list)
 
             else:
                 self.validate_year()
 
-                # importing read_year function here due to circular import issues
+                # Importing read_year function here due to circular import issues
                 from utils.utils import read_year
                 self.data = read_year(arg_list)
 
