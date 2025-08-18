@@ -1,4 +1,4 @@
-from utils.utils import get_weather_extremes, get_weather_average
+from utils.utils import get_weather_extreme, get_weather_average
 from constants import WEATHER_MAP
 
 class WeatherReport:
@@ -7,13 +7,13 @@ class WeatherReport:
         self.file_path, self.year, self.month = self.arg_list
 
     def get_maximum_temperature(self):
-        return get_weather_extremes(self.arg_list, WEATHER_MAP["max_temp"])
+        return get_weather_extreme(self.arg_list, WEATHER_MAP["max_temp"])
 
     def get_minimum_temperature(self):
-        return get_weather_extremes(self.arg_list, WEATHER_MAP["min_temp"])
+        return get_weather_extreme(self.arg_list, WEATHER_MAP["min_temp"])
 
     def get_maximum_humidity(self):
-        return get_weather_extremes(self.arg_list, WEATHER_MAP["max_hum"])
+        return get_weather_extreme(self.arg_list, WEATHER_MAP["max_hum"])
 
     def get_avg_highest_temperature(self):
         return get_weather_average(self.arg_list, WEATHER_MAP["max_temp"])

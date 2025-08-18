@@ -4,7 +4,7 @@ from handlers.read_files import FileReader
 from constants import MONTH_MAP, WEATHER_ON_DAY_STRING
 
 
-def get_weather_extremes(arg_list, attribute):
+def get_weather_extreme(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
 
