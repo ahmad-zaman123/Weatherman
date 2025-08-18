@@ -50,18 +50,20 @@ def make_weather_chart(arg_list):
     data = file.read_files()
 
     day_format = "%Y-%m-%d"
+    report = []
 
-    report = [
-        WEATHER_ON_DAY_STRING["TEMP_BARS"].format(
-            datetime.strptime(row["PKT"], day_format).strftime("%d"),
-            "+" * int(row[temp]),
-            int(row[temp])
-        )
+    for row in data:
+        if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "":
+            continue
 
-        for row in data
-        if row[WEATHER_MAP["max_temp"]] != "" and row[WEATHER_MAP["min_temp"]] != ""
-        for temp in (WEATHER_MAP["max_temp"], WEATHER_MAP["min_temp"])
-    ]
+        max_temp = int(row[WEATHER_MAP["max_temp"]])
+        min_temp = int(row[WEATHER_MAP["min_temp"]])
+
+        day = datetime.strptime(row["PKT"], day_format)
+        temp_day = day.strftime("%d")
+
+        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day, "+" * max_temp, max_temp))
+        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day, "+" * min_temp, min_temp))
 
     return report
 
@@ -90,9 +92,10 @@ def make_year_report(arg_list):
 
         report = WeatherReport(arg_list)
         report.display_yearly_report()
-        report.generate_yearly_report("report.txt")
+        #report.generate_yearly_report("report.txt")
 
 def make_month_report(arg_list):
+    # special_arg is storing -a or -c so we can execute specific function on the basis of given script
     file_path, arguments, special_arg = arg_list
     for arg in arguments:
 
@@ -106,11 +109,11 @@ def make_month_report(arg_list):
 
             if special_arg == "-a":
                 report.display_monthly_report()
-                report.generate_monthly_report("report.txt")
+                #report.generate_monthly_report("report.txt")
 
             elif special_arg == "-c":
                 report.display_daily_chart()
-                report.generate_daily_report("report.txt")
+                #report.generate_daily_report("report.txt")
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list

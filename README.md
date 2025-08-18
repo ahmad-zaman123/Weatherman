@@ -1,11 +1,14 @@
+# 🌤️ Weather Man — Weather Report Generator
+
+You are given weather data files [Download Files from here](https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view?usp=drive_link)
+
 ## Weatherman — Yearly Summary Report
 
 A Python script to display the **highest temperature**, **lowest temperature**, and **most humid day** for a given year from weather data files.
 
-**Download files from here** https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view
 ### Usage
 ```bash
-  python weatherman.py /path/to/files-dir -e YEAR
+  python weatherman.py /path/to/files-dir -e year
 ```
 
 ### Example:
@@ -25,10 +28,9 @@ A Python script to display the **highest temperature**, **lowest temperature**, 
 
 A Python script to display the **average highest temperature**, **average lowest temperature**, and **average mean humidity** for a given month from weather data files.
 
-**Download files from here** https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view
 ### Usage
 ```bash
-  python weatherman.py /path/to/files-dir -a YEAR/MONTH
+  python weatherman.py /path/to/files-dir -a year/month
 ```
 
 ### Example:
@@ -46,12 +48,11 @@ A Python script to display the **average highest temperature**, **average lowest
 
 ## Weatherman — Daily Temperature Charts
 
-A Python script to display two horizontal bar charts. One for **highest temperature** and one for **lowest temperature**, for a given month from weather data files.
+A Python script to display two horizontal bar charts. One for **highest temperature** and one for **lowest temperature**, for each day in a given month from weather data files.
 
-**Download files from here** https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view
 ### Usage
 ```bash
-  python weatherman.py /path/to/files-dir -c YEAR/MONTH
+  python weatherman.py /path/to/files-dir -c year/month
 ```
 
 ### Example:
