@@ -1,5 +1,4 @@
-from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts, create_combine_charts, \
-    create_combine_charts
+from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts, create_combine_charts
 from constants import WEATHER_MAP, MONTH_MAP
 
 class WeatherReport:

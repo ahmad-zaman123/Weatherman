@@ -24,9 +24,16 @@ WEATHER_ON_DAY_STRING = {
     "MAX_TEMP" : "Highest: {}C on {}",
     "MIN_TEMP" : "Lowest: {}C on {}",
     "MAX_HUM" : "Humidity: {}% on {}",
-    "MAX_TEMP_AVG": "Highest Average : {}C",
+    "MAX_TEMP_AVG" : "Highest Average : {}C",
     "MIN_TEMP_AVG" : "Lowest Average : {}C",
     "MEAN_HUM_AVG" : "Average Mean Humidity: {}%",
     "TEMP_CHARTS" : "{} {}  {}C",
     "COMBINE_TEMP_CHARTS" : "{} {}  {}C - {}C"
+}
+
+flags = {
+    "-e" : {"-a", "-c", "-b"},
+    "-a" : {"-e", "-c", "-b"},
+    "-c" : {"-e", "-a", "-b"},
+    "-b" : {"-e", "-a", "-c"},
 }
