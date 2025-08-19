@@ -1,7 +1,8 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report
+from utils.utils import make_year_report, make_month_report, create_daily_charts, create_combine_daily_charts, parse_args
+from constants import ARGUMENTS
 
 
 def main():
@@ -15,25 +16,33 @@ def main():
         print("Path does not exist.")
         exit()
 
-    month = None
-
-    if len(args) >= 3 and args[1] == "-e":
-        years = args[2:]
-        arg_list = [file_path, years, month]
-
-        make_year_report(arg_list)
-        print("Report generated.")
-
-    elif len(args) >= 3 and args[1] == "-a":
-        arguments = args[2:]
-        arg_list = [file_path, arguments]
-
-        make_month_report(arg_list)
-        print("Report generated.")
-
-    else:
-        print("Year or Month Not Provided.Kindly Provide Arguments")
+    if len(args) < 3:
+        print("Arguments Not Provided.Kindly Provide Arguments")
         exit()
+
+    index = 1
+
+    while index < len(args):
+        special_arg = args[index]
+
+        if special_arg == "-e":
+            years, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
+            make_year_report([file_path, years, None])
+
+        elif special_arg == "-a":
+            months, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
+            make_month_report([file_path, months])
+
+        elif special_arg == "-c":
+            day_chart, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
+            create_daily_charts([file_path, day_chart])
+
+        elif special_arg == "-b":
+            day_chart, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
+            create_combine_daily_charts([file_path, day_chart])
+
+        else:
+            index += 1
 
 
 if __name__ == "__main__":
