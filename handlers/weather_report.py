@@ -1,5 +1,5 @@
-from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts, create_combine_daily_charts, \
-    create_combine_weather_charts
+from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts, create_combine_charts, \
+    create_combine_charts
 from constants import WEATHER_MAP, MONTH_MAP
 
 class WeatherReport:
@@ -28,8 +28,8 @@ class WeatherReport:
     def get_daily_temperature_charts(self):
         return create_weather_charts(self.arg_list)
 
-    def get_daily_combine_temperature_charts(self):
-        return create_combine_weather_charts(self.arg_list)
+    def get_combine_charts(self):
+        return create_combine_charts(self.arg_list)
 
     def display_yearly_report(self):
         if not (self.get_maximum_temperature()):
@@ -62,8 +62,8 @@ class WeatherReport:
             print(row)
         print("\n")
 
-    def display_combine_daily_charts(self):
-        data = self.get_daily_combine_temperature_charts()
+    def display_combine_charts(self):
+        data = self.get_combine_charts()
         if not data:
             print("Data for this month is not available")
             return None

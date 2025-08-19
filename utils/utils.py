@@ -20,8 +20,7 @@ def get_weather_extreme(arg_list, attribute):
     )
 
     weather_value = int(weather_row[attribute])
-    day = datetime.strptime(weather_row["PKT"], day_format)
-    weather_day = day.strftime("%B %d")
+    weather_day = datetime.strptime(weather_row["PKT"], day_format).strftime("%B %d")
 
     if attribute == "Max TemperatureC":
         return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(weather_value, weather_day)
@@ -64,16 +63,14 @@ def create_weather_charts(arg_list):
 
         max_temp = int(row[WEATHER_MAP["max_temp"]])
         min_temp = int(row[WEATHER_MAP["min_temp"]])
-
-        day = datetime.strptime(row["PKT"], day_format)
-        temp_day = day.strftime("%d")
+        temp_day = datetime.strptime(row["PKT"], day_format).strftime("%d")
 
         report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[91m{'+' * max_temp}\033[0m", max_temp))
         report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[94m{'+' * min_temp}\033[0m", min_temp))
 
     return report
 
-def create_combine_weather_charts(arg_list):
+def create_combine_charts(arg_list):
     file = FileReader(arg_list)
     data = file.read_files()
 
@@ -88,9 +85,8 @@ def create_combine_weather_charts(arg_list):
         min_temp = int(row[WEATHER_MAP["min_temp"]])
         total_temp = max_temp + min_temp
 
-        day = datetime.strptime(row["PKT"], day_format)
-        temp_day = day.strftime("%d")
-        report.append(WEATHER_ON_DAY_STRING["COM_TEMP_CHARTS"].format(temp_day, '+' * total_temp, min_temp, max_temp))
+        temp_day = datetime.strptime(row["PKT"], day_format).strftime("%d")
+        report.append(WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(temp_day, '+' * total_temp, min_temp, max_temp))
 
     return report
 
@@ -116,7 +112,6 @@ def make_year_report(arg_list):
         # Importing WeatherReport class here due to circular import issues
         from handlers.weather_report import WeatherReport
         arg_list = [file_path, year, month]
-
         report = WeatherReport(arg_list)
         report.display_yearly_report()
 
@@ -157,7 +152,7 @@ def create_combine_daily_charts(arg_list):
             from handlers.weather_report import WeatherReport
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
-            report.display_combine_daily_charts()
+            report.display_combine_charts()
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list
