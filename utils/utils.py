@@ -73,6 +73,27 @@ def create_weather_charts(arg_list):
 
     return report
 
+def create_combine_weather_charts(arg_list):
+    file = FileReader(arg_list)
+    data = file.read_files()
+
+    day_format = "%Y-%m-%d"
+    report = []
+
+    for row in data:
+        if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "":
+            continue
+
+        max_temp = int(row[WEATHER_MAP["max_temp"]])
+        min_temp = int(row[WEATHER_MAP["min_temp"]])
+        total_temp = max_temp + min_temp
+
+        day = datetime.strptime(row["PKT"], day_format)
+        temp_day = day.strftime("%d")
+        report.append(WEATHER_ON_DAY_STRING["COM_TEMP_CHARTS"].format(temp_day, '+' * total_temp, min_temp, max_temp))
+
+    return report
+
 def read_single_file(data, file):
     with open(file.path, encoding="utf-8") as file:
         header = file.readline().strip().split(",")
@@ -124,6 +145,19 @@ def create_daily_charts(arg_list):
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
             report.display_daily_charts()
+
+def create_combine_daily_charts(arg_list):
+    file_path, arguments = arg_list
+
+    for arg in arguments:
+        if "/" in arg:
+            year, month = arg.split("/")
+
+            # Importing WeatherReport class here due to circular import issues
+            from handlers.weather_report import WeatherReport
+            arg_list = [file_path, year, month]
+            report = WeatherReport(arg_list)
+            report.display_combine_daily_charts()
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list

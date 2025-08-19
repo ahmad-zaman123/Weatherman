@@ -62,7 +62,7 @@ A Python script to display two horizontal bar charts. One for **highest temperat
 
 ### Output:
 ```vbnet
-  March 2010
+  Mar 2010
   01   ++++++++ 8C 
   01   +++++ 5C 
   02   +++++++++++++++ 15C
@@ -99,4 +99,28 @@ A Python script to display multiple reports at once for yearly summary, monthly 
   Highest: 32C on June 18
   Lowest: 4C on December 01
   Humidity: 98% on July 10
+```
+
+
+## Weatherman — Combined Daily Bar Chart
+
+A Python script to display one horizontal bar combining both the **highest temperature** and **lowest temperatures**, for each day in a given month.
+
+### Usage
+```bash
+  python weatherman.py /path/to/files-dir -b year/month
+```
+
+### Example:
+```bash
+  python weatherman.py weather_files -b 2010/3 
+```
+
+### Output:
+```vbnet
+  Mar 2010
+  01 +++++++++++++  5C - 8C
+  02 +++++++++++++++++++++++  8C - 15C
+  03 ++++++++++++  2C - 10C
+  04 ++++++++  2C - 6C
 ```
