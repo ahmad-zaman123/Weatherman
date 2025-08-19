@@ -112,7 +112,7 @@ def make_month_report(arg_list):
             report = WeatherReport(arg_list)
             report.display_monthly_report()
 
-def create_daily_chart(arg_list):
+def create_daily_charts(arg_list):
     file_path, arguments = arg_list
 
     for arg in arguments:
@@ -123,7 +123,7 @@ def create_daily_chart(arg_list):
             from handlers.weather_report import WeatherReport
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
-            report.display_daily_chart()
+            report.display_daily_charts()
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list

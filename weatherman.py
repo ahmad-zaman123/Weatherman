@@ -1,7 +1,7 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report, create_daily_chart, parse_args
+from utils.utils import make_year_report, make_month_report, create_daily_charts, parse_args
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
 
         elif special_arg == "-c":
             day_chart, index = parse_args(args, index + 1, {"-a", "-e"})
-            create_daily_chart([file_path, day_chart])
+            create_daily_charts([file_path, day_chart])
 
         else:
             index += 1

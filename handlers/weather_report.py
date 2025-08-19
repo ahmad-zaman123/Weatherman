@@ -24,7 +24,7 @@ class WeatherReport:
     def get_avg_mean_humidity(self):
         return get_weather_average(self.arg_list, WEATHER_MAP["mean_hum"])
 
-    def get_daily_temperature_chart(self):
+    def get_daily_temperature_charts(self):
         return create_weather_charts(self.arg_list)
 
     def display_yearly_report(self):
@@ -47,8 +47,8 @@ class WeatherReport:
         print(self.get_avg_mean_humidity())
         print("\n")
 
-    def display_daily_chart(self):
-        data = list(self.get_daily_temperature_chart())
+    def display_daily_charts(self):
+        data = list(self.get_daily_temperature_charts())
         if not data:
             print("Data for this month is not available")
             return None
