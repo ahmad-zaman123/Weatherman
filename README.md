@@ -72,7 +72,7 @@ A Python script to display two horizontal bar charts. One for **highest temperat
 
 ## Weatherman — Multiple Reports at Once
 
-A Python script to display multiple reports of yearly summary, monthly averages and daily temperature charts.
+A Python script to display multiple reports at once for yearly summary, monthly averages and daily charts.
 
 ### Usage
 ```bash

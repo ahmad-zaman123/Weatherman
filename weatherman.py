@@ -1,7 +1,7 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report, create_daily_chart
+from utils.utils import make_year_report, make_month_report, create_daily_chart, parse_args
 
 
 def main():
@@ -15,52 +15,29 @@ def main():
         print("Path does not exist.")
         exit()
 
-    years = []
-    months_avg = []
-    day_chart = []
-    index = 1
-
     if len(args) < 3:
         print("Arguments Not Provided.Kindly Provide Arguments")
         exit()
 
+    index = 1
+
     while index < len(args):
+        special_arg = args[index]
 
-        if args[index] == "-e":
+        if special_arg == "-e":
+            years, index = parse_args(args, index + 1, {"-a", "-c"})
+            make_year_report([file_path, years, None])
+
+        elif special_arg == "-a":
+            months, index = parse_args(args, index + 1, {"-e", "-c"})
+            make_month_report([file_path, months])
+
+        elif special_arg == "-c":
+            day_chart, index = parse_args(args, index + 1, {"-a", "-e"})
+            create_daily_chart([file_path, day_chart])
+
+        else:
             index += 1
-
-            while args[index] != "-a" and args[index] != "-c":
-                years.append(args[index])
-                index += 1
-                if index == len(args):
-                    break
-
-            years_list = [file_path, years, None]
-            make_year_report(years_list)
-
-        elif args[index] == "-a":
-            index += 1
-
-            while args[index] != "-e" and args[index] != "-c":
-                months_avg.append(args[index])
-                index += 1
-                if index == len(args):
-                    break
-
-            months_list = [file_path, months_avg]
-            make_month_report(months_list)
-
-        elif args[index] == "-c":
-            index += 1
-
-            while args[index] != "-e" and args[index] != "-a":
-                day_chart.append(args[index])
-                index += 1
-                if index == len(args):
-                    break
-
-            day_chart_list = [file_path, day_chart]
-            create_daily_chart(day_chart_list)
 
 
 if __name__ == "__main__":

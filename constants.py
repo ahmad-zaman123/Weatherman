@@ -13,7 +13,6 @@ MONTH_MAP = {
     "12": "Dec"
 }
 
-
 WEATHER_MAP = {
     "max_temp" : "Max TemperatureC",
     "min_temp" : "Min TemperatureC",

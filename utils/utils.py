@@ -51,7 +51,7 @@ def get_weather_average(arg_list, attribute):
     else :
         return None
 
-def create_weather_chart(arg_list):
+def create_weather_charts(arg_list):
     file = FileReader(arg_list)
     data = file.read_files()
 
@@ -148,3 +148,12 @@ def read_year(arg_list):
             data = read_single_file(data, file)
 
     return data
+
+def parse_args(args, index, special_args):
+    collected_args = []
+
+    while index < len(args) and args[index] not in special_args:
+        collected_args.append(args[index])
+        index += 1
+
+    return collected_args, index
