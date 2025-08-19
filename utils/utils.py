@@ -120,12 +120,7 @@ def make_month_report(arg_list):
 
     for arg in arguments:
         if "/" in arg:
-            year, month = arg.split("/")
-
-            # Importing WeatherReport class here due to circular import issues
-            from handlers.weather_report import WeatherReport
-            arg_list = [file_path, year, month]
-            report = WeatherReport(arg_list)
+            report = make_report(file_path, arg)
             report.display_monthly_report()
 
 def create_daily_charts(arg_list):
@@ -133,12 +128,7 @@ def create_daily_charts(arg_list):
 
     for arg in arguments:
         if "/" in arg:
-            year, month = arg.split("/")
-
-            # Importing WeatherReport class here due to circular import issues
-            from handlers.weather_report import WeatherReport
-            arg_list = [file_path, year, month]
-            report = WeatherReport(arg_list)
+            report = make_report(file_path, arg)
             report.display_daily_charts()
 
 def create_combine_daily_charts(arg_list):
@@ -146,12 +136,7 @@ def create_combine_daily_charts(arg_list):
 
     for arg in arguments:
         if "/" in arg:
-            year, month = arg.split("/")
-
-            # Importing WeatherReport class here due to circular import issues
-            from handlers.weather_report import WeatherReport
-            arg_list = [file_path, year, month]
-            report = WeatherReport(arg_list)
+            report = make_report(file_path, arg)
             report.display_combine_charts()
 
 def read_year_month(arg_list):
@@ -177,6 +162,16 @@ def read_year(arg_list):
             data = read_single_file(data, file)
 
     return data
+
+def make_report(file_path, arg):
+    year, month = arg.split("/")
+
+    # Importing WeatherReport class here due to circular import issues
+    from handlers.weather_report import WeatherReport
+    arg_list = [file_path, year, month]
+    report = WeatherReport(arg_list)
+
+    return report
 
 def parse_args(args, index, special_args):
     collected_args = []
