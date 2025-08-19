@@ -1,5 +1,5 @@
-from utils.utils import get_weather_extreme, get_weather_average
-from constants import WEATHER_MAP
+from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts
+from constants import WEATHER_MAP, MONTH_MAP
 
 class WeatherReport:
     def __init__(self, arg_list):
@@ -24,30 +24,37 @@ class WeatherReport:
     def get_avg_mean_humidity(self):
         return get_weather_average(self.arg_list, WEATHER_MAP["mean_hum"])
 
+    def get_daily_temperature_charts(self):
+        return create_weather_charts(self.arg_list)
+
     def display_yearly_report(self):
+        if not (self.get_maximum_temperature()):
+            print("Data for this year is not available")
+            return None
+
         print(self.get_maximum_temperature())
         print(self.get_minimum_temperature())
         print(self.get_maximum_humidity())
         print("\n")
 
     def display_monthly_report(self):
+        if not (self.get_avg_highest_temperature()):
+            print("Data for this month is not available")
+            return None
+
         print(self.get_avg_highest_temperature())
         print(self.get_avg_lowest_temperature())
         print(self.get_avg_mean_humidity())
         print("\n")
 
-    def generate_yearly_report(self, output_file):
-        with open(output_file, "a") as file:
-            file.write(f"---------- {self.year} -----------\n")
+    def display_daily_charts(self):
+        data = list(self.get_daily_temperature_charts())
+        if not data:
+            print("Data for this month is not available")
+            return None
 
-            file.write(f"{self.get_maximum_temperature()}\n")
-            file.write(f"{self.get_minimum_temperature()}\n")
-            file.write(f"{self.get_maximum_humidity()}\n")
+        print(f"{MONTH_MAP[self.month]} {self.year}")
 
-    def generate_monthly_report(self, output_file):
-        with open(output_file, "a") as file:
-            file.write(f"---------- {self.year}/{self.month} -----------\n")
-
-            file.write(f"{self.get_avg_highest_temperature()}\n")
-            file.write(f"{self.get_avg_lowest_temperature()}\n")
-            file.write(f"{self.get_avg_mean_humidity()}\n")
+        for row in data:
+            print(row)
+        print("\n")

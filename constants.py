@@ -13,7 +13,6 @@ MONTH_MAP = {
     "12": "Dec"
 }
 
-
 WEATHER_MAP = {
     "max_temp" : "Max TemperatureC",
     "min_temp" : "Min TemperatureC",
@@ -28,4 +27,5 @@ WEATHER_ON_DAY_STRING = {
     "MAX_TEMP_AVG": "Highest Average : {}C",
     "MIN_TEMP_AVG" : "Lowest Average : {}C",
     "MEAN_HUM_AVG" : "Average Mean Humidity: {}%",
+    "TEMP_CHARTS" : "{} {}  {}C"
 }
