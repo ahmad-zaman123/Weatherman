@@ -29,12 +29,20 @@ class WeatherReport:
         return make_weather_chart(self.arg_list)
 
     def display_yearly_report(self):
+        if not (self.get_maximum_temperature() and self.get_minimum_temperature() and self.get_maximum_humidity()):
+            print("Data for this year is not available")
+            return
+
         print(self.get_maximum_temperature())
         print(self.get_minimum_temperature())
         print(self.get_maximum_humidity())
         print("\n")
 
     def display_monthly_report(self):
+        if not (self.get_avg_highest_temperature() and self.get_avg_lowest_temperature() and self.get_avg_mean_humidity()):
+            print("Data for this month is not available")
+            return
+
         print(self.get_avg_highest_temperature())
         print(self.get_avg_lowest_temperature())
         print(self.get_avg_mean_humidity())
@@ -42,6 +50,10 @@ class WeatherReport:
 
     def display_daily_chart(self):
         self.data = self.get_daily_temperature_chart()
+        if not self.data:
+            print("Data for this month is not available")
+            return
+
         print(f"{MONTH_MAP[self.month]} {self.year}")
 
         for row in self.data:

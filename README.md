@@ -1,6 +1,6 @@
 # 🌤️ Weather Man — Weather Report Generator
 
-You are given weather data files [Download Files from here](https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view?usp=drive_link)
+Dataset can be downloaded from [here](https://drive.google.com/file/d/1nu_ufYsrrXZfcPColXSpPYJB7-xIpkE2/view?usp=drive_link)
 
 ## Weatherman — Yearly Summary Report
 

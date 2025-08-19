@@ -8,6 +8,9 @@ def get_weather_extreme(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
 
+    if not data:
+        return []
+
     day_format = "%Y-%m-%d"
     compare = max if "Max" in attribute else min
 
@@ -32,6 +35,9 @@ def get_weather_extreme(arg_list, attribute):
 def get_weather_average(arg_list, attribute):
     file = FileReader(arg_list)
     data = file.read_files()
+
+    if not data:
+        return []
 
     weather_values = [int(row[attribute]) for row in data if row[attribute] != ""]
     average = int(sum(weather_values) / len(weather_values)) if weather_values else None
@@ -62,8 +68,8 @@ def make_weather_chart(arg_list):
         day = datetime.strptime(row["PKT"], day_format)
         temp_day = day.strftime("%d")
 
-        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day, "+" * max_temp, max_temp))
-        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day, "+" * min_temp, min_temp))
+        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[91m{'+' * max_temp}\033[0m", max_temp))
+        report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[94m{'+' * min_temp}\033[0m", min_temp))
 
     return report
 
@@ -92,7 +98,6 @@ def make_year_report(arg_list):
 
         report = WeatherReport(arg_list)
         report.display_yearly_report()
-        #report.generate_yearly_report("report.txt")
 
 def make_month_report(arg_list):
     file_path, arguments = arg_list
@@ -100,31 +105,25 @@ def make_month_report(arg_list):
 
         if "/" in arg:
             year, month = arg.split("/")
-            # importing WeatherReport class here due to circular import issues
+            # Importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
 
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
-
             report.display_monthly_report()
-            #report.generate_monthly_report("report.txt")
 
-
-def make_daily_report(arg_list):
+def make_daily_charts(arg_list):
     file_path, arguments = arg_list
     for arg in arguments:
 
         if "/" in arg:
             year, month = arg.split("/")
-            # importing WeatherReport class here due to circular import issues
+            # Importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
 
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
-
             report.display_daily_chart()
-            # report.generate_daily_report("report.txt")
-
 
 def read_year_month(arg_list):
     folder, data, year, month = arg_list
@@ -138,8 +137,7 @@ def read_year_month(arg_list):
             break
 
     if not flag:
-        print("Data of this month is not available!")
-        exit()
+        return []
 
     return data
 

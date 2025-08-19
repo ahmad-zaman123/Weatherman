@@ -1,7 +1,7 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report, make_daily_report
+from utils.utils import make_year_report, make_month_report, make_daily_charts
 
 
 def main():
@@ -15,7 +15,6 @@ def main():
         print("Path does not exist.")
         exit()
 
-    month = None
     years = []
     months_avg = []
     days_chart = []
@@ -36,7 +35,7 @@ def main():
                 if index == len(args):
                     break
 
-            years_list = [file_path, years, month]
+            years_list = [file_path, years, None]
             make_year_report(years_list)
 
         elif args[index] == "-a":
@@ -61,7 +60,7 @@ def main():
                     break
 
             days_chart_list = [file_path, days_chart]
-            make_daily_report(days_chart_list)
+            make_daily_charts(days_chart_list)
 
 
 if __name__ == "__main__":
