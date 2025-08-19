@@ -4,7 +4,7 @@ Dataset can be downloaded from [here](https://drive.google.com/file/d/1nu_ufYsrr
 
 ## Weatherman — Yearly Summary Report
 
-A Python script to display the **highest temperature**, **lowest temperature**, and **most humid day** for a given year from weather data files.
+A Python script to display the **highest temperature**, **lowest temperature**, and **most humid day** for a given year.
 
 ### Usage
 ```bash
@@ -26,7 +26,7 @@ A Python script to display the **highest temperature**, **lowest temperature**, 
 
 ## Weatherman — Monthly Averages Report
 
-A Python script to display the **average highest temperature**, **average lowest temperature**, and **average mean humidity** for a given month from weather data files.
+A Python script to display the **average highest temperature**, **average lowest temperature**, and **average mean humidity** for a given month.
 
 ### Usage
 ```bash
@@ -48,7 +48,7 @@ A Python script to display the **average highest temperature**, **average lowest
 
 ## Weatherman — Daily Temperature Charts
 
-A Python script to display two horizontal bar charts. One for **highest temperature** and one for **lowest temperature**, for each day in a given month from weather data files.
+A Python script to display two horizontal bar charts. One for **highest temperature** and one for **lowest temperature**, for each day in a given month.
 
 ### Usage
 ```bash
@@ -67,4 +67,36 @@ A Python script to display two horizontal bar charts. One for **highest temperat
   01   +++++ 5C 
   02   +++++++++++++++ 15C
   02   ++++++++ 8C
+```
+
+
+## Weatherman — Multiple Reports at Once
+
+A Python script to display multiple reports of yearly summary, monthly averages and daily temperature charts.
+
+### Usage
+```bash
+  python weatherman.py /path/to/files-dir -c year/month -a year/month -e year
+```
+
+### Example:
+```bash
+  python weather_files -c 2009/10 -a 2007/8 -e 2005
+```
+
+### Output:
+```vbnet
+  Oct 2009
+  01 ++++++++++++++++++++++++  24C
+  01 +++++++++++++++++  17C
+  02 ++++++++++++++++++++++++  24C
+  02 +++++++++++++++++  17C
+  
+  Highest Average : 23C
+  Lowest Average : 18C
+  Average Mean Humidity: 79%
+  
+  Highest: 32C on June 18
+  Lowest: 4C on December 01
+  Humidity: 98% on July 10
 ```

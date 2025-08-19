@@ -51,7 +51,7 @@ def get_weather_average(arg_list, attribute):
     else :
         return None
 
-def make_weather_chart(arg_list):
+def create_weather_chart(arg_list):
     file = FileReader(arg_list)
     data = file.read_files()
 
@@ -101,26 +101,26 @@ def make_year_report(arg_list):
 
 def make_month_report(arg_list):
     file_path, arguments = arg_list
-    for arg in arguments:
 
+    for arg in arguments:
         if "/" in arg:
             year, month = arg.split("/")
+
             # Importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
-
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
             report.display_monthly_report()
 
-def make_daily_charts(arg_list):
+def create_daily_chart(arg_list):
     file_path, arguments = arg_list
-    for arg in arguments:
 
+    for arg in arguments:
         if "/" in arg:
             year, month = arg.split("/")
+
             # Importing WeatherReport class here due to circular import issues
             from handlers.weather_report import WeatherReport
-
             arg_list = [file_path, year, month]
             report = WeatherReport(arg_list)
             report.display_daily_chart()
@@ -132,7 +132,6 @@ def read_year_month(arg_list):
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and year in file.name and MONTH_MAP[month] in file.name:
             data = read_single_file(data, file)
-
             flag = True
             break
 

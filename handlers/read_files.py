@@ -7,7 +7,6 @@ class FileReader:
         self.data = []
 
     def read_files(self):
-
         with os.scandir(self.file_path) as folder:
             arg_list = [folder, self.data, self.year, self.month]
 
@@ -19,7 +18,6 @@ class FileReader:
                 self.data = read_year_month(arg_list)
 
             else:
-
                 # Importing read_year function here due to circular import issues
                 from utils.utils import read_year
                 self.data = read_year(arg_list)

@@ -1,7 +1,7 @@
 import sys
 import os
 
-from utils.utils import make_year_report, make_month_report, make_daily_charts
+from utils.utils import make_year_report, make_month_report, create_daily_chart
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
 
     years = []
     months_avg = []
-    days_chart = []
+    day_chart = []
     index = 1
 
     if len(args) < 3:
@@ -54,13 +54,13 @@ def main():
             index += 1
 
             while args[index] != "-e" and args[index] != "-a":
-                days_chart.append(args[index])
+                day_chart.append(args[index])
                 index += 1
                 if index == len(args):
                     break
 
-            days_chart_list = [file_path, days_chart]
-            make_daily_charts(days_chart_list)
+            day_chart_list = [file_path, day_chart]
+            create_daily_chart(day_chart_list)
 
 
 if __name__ == "__main__":
