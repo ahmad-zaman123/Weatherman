@@ -31,7 +31,7 @@ WEATHER_ON_DAY_STRING = {
     "COMBINE_TEMP_CHARTS" : "{} {}  {}C - {}C"
 }
 
-flags = {
+SPECIFIERS = {
     "-e" : {"-a", "-c", "-b"},
     "-a" : {"-e", "-c", "-b"},
     "-c" : {"-e", "-a", "-b"},
