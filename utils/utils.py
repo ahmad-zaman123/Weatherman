@@ -53,18 +53,13 @@ def get_weather_average(arg_list, attribute):
 def create_weather_charts(arg_list):
     file = FileReader(arg_list)
     data = file.read_files()
-
-    day_format = "%Y-%m-%d"
     report = []
 
     for row in data:
         if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "":
             continue
 
-        max_temp = int(row[WEATHER_MAP["max_temp"]])
-        min_temp = int(row[WEATHER_MAP["min_temp"]])
-        temp_day = datetime.strptime(row["PKT"], day_format).strftime("%d")
-
+        max_temp, min_temp, temp_day = get_weather_values(row)
         report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[91m{'+' * max_temp}\033[0m", max_temp))
         report.append(WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(temp_day,f"\033[94m{'+' * min_temp}\033[0m", min_temp))
 
@@ -73,20 +68,14 @@ def create_weather_charts(arg_list):
 def create_combine_charts(arg_list):
     file = FileReader(arg_list)
     data = file.read_files()
-
-    day_format = "%Y-%m-%d"
     report = []
 
     for row in data:
         if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "":
             continue
 
-        max_temp = int(row[WEATHER_MAP["max_temp"]])
-        min_temp = int(row[WEATHER_MAP["min_temp"]])
-        total_temp = max_temp + min_temp
-
-        temp_day = datetime.strptime(row["PKT"], day_format).strftime("%d")
-        report.append(WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(temp_day, '+' * total_temp, min_temp, max_temp))
+        max_temp, min_temp, temp_day = get_weather_values(row)
+        report.append(WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(temp_day, '+' * (max_temp + min_temp), min_temp, max_temp))
 
     return report
 
@@ -181,3 +170,12 @@ def parse_args(args, index, special_args):
         index += 1
 
     return collected_args, index
+
+def get_weather_values(row):
+    day_format = "%Y-%m-%d"
+
+    max_temp = int(row[WEATHER_MAP["max_temp"]])
+    min_temp = int(row[WEATHER_MAP["min_temp"]])
+    temp_day = datetime.strptime(row["PKT"], day_format).strftime("%d")
+
+    return max_temp, min_temp, temp_day
