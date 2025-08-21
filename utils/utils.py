@@ -91,11 +91,11 @@ def display_monthly_averages(results : MonthlyAverages):
     print("\n")
 
 def display_daily_temperature_chart(results : DailyTemperatureChart):
-    print(DailyTemperatureChart.get_temp_chart(results))
+    DailyTemperatureChart.get_temp_chart(results)
     print("\n")
 
 def display_combine_bar_chart(results : CombineBarChart):
-    print(CombineBarChart.get_combine_bar_chart(results))
+    CombineBarChart.get_combine_bar_chart(results)
     print("\n")
 
 def read_single_file(data, file):
@@ -105,6 +105,9 @@ def read_single_file(data, file):
         reader = csv.DictReader(file)
 
         for row in reader:
+
+            if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "" and row[WEATHER_MAP["mean_hum"]] == "" and row[WEATHER_MAP["max_hum"]] == "" :
+                continue
 
             record = WeatherData(
                 weather_date=row[WEATHER_MAP["weather_date"]],

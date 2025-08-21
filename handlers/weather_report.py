@@ -50,7 +50,7 @@ class DailyTemperatureChart:
 
     def get_temp_chart(self):
         print(f"{self.month} {self.year}")
-        for temp in range(len(self.max_temp)):
+        for temp in range(len(self.temp_day)):
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_day[temp],
@@ -78,7 +78,7 @@ class CombineBarChart:
 
     def get_combine_bar_chart(self):
         print(f"{self.month} {self.year}")
-        for temp in range(len(self.max_temp)):
+        for temp in range(len(self.temp_day)):
             print(
                 WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
                     self.temp_day[temp],
