@@ -45,6 +45,7 @@ class DailyTemperatureChart:
     max_temp: List[Optional[int]]
     min_temp: List[Optional[int]]
     temp_day : List[Optional[str]]
+
     year : str
     month : str
 
@@ -73,6 +74,7 @@ class CombineBarChart:
     max_temp: List[Optional[int]]
     min_temp: List[Optional[int]]
     temp_day: List[Optional[str]]
+
     year: str
     month: str
 

@@ -8,10 +8,11 @@ create_temperature_chart, display_daily_temperature_chart, create_combine_chart,
 def main():
 
     parser = argparse.ArgumentParser(description = "Weatherman CLI")
-
     parser.add_argument("file_path", help="Path for Weather Files")
+
     parser.add_argument("-e", "--extreme", nargs="+", help = "Years for Extreme Reports" )
     parser.add_argument("-a", "--average", nargs="+", help="Year/Month for Average Reports")
+
     parser.add_argument("-c", "--charts", nargs="+", help="Year/Month for Chart Reports")
     parser.add_argument("-b", "--combine_charts", nargs="+", help="Year/Month for Combine Chart Reports")
 
@@ -20,6 +21,7 @@ def main():
     if args.extreme:
         for year in args.extreme:
             data = FileReader([args.file_path, year, None]).read_files()
+
             if data:
                 results = compute_yearly_summary(data)
                 display_yearly_summary(results)
@@ -31,6 +33,7 @@ def main():
             if "/" in month:
                 year, month = month.split("/")
                 data = FileReader([args.file_path, year, month]).read_files()
+
                 if data:
                     results = compute_monthly_averages(data)
                     display_monthly_averages(results)
@@ -42,6 +45,7 @@ def main():
             if "/" in month:
                 year, month = month.split("/")
                 data = FileReader([args.file_path, year, month]).read_files()
+
                 if data:
                     results = create_temperature_chart(data)
                     display_daily_temperature_chart(results)
@@ -53,6 +57,7 @@ def main():
             if "/" in month:
                 year, month = month.split("/")
                 data = FileReader([args.file_path, year, month]).read_files()
+
                 if data:
                     results = create_combine_chart(data)
                     display_combine_bar_chart(results)
