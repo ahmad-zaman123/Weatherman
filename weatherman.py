@@ -1,48 +1,63 @@
-import sys
-import os
+import argparse
 
-from utils.utils import make_year_report, make_month_report, create_daily_charts, create_combine_daily_charts, parse_args
-from constants import ARGUMENTS
+from handlers.read_files import FileReader
+from utils.utils import (compute_yearly_summary, compute_monthly_averages, display_yearly_summary, display_monthly_averages,
+create_temperature_chart, display_daily_temperature_chart, create_combine_chart, display_combine_bar_chart)
 
 
 def main():
-    args = sys.argv[1:]
-    if not args:
-        print("Arguments Not Provided.Kindly Provide Arguments")
-        exit()
 
-    file_path = args[0]
-    if not os.path.exists(file_path):
-        print("Path does not exist.")
-        exit()
+    parser = argparse.ArgumentParser(description = "Weatherman CLI")
 
-    if len(args) < 3:
-        print("Arguments Not Provided.Kindly Provide Arguments")
-        exit()
+    parser.add_argument("file_path", help="Path for Weather Files")
+    parser.add_argument("-e", "--extreme", nargs="+", help = "Years for Extreme Reports" )
+    parser.add_argument("-a", "--average", nargs="+", help="Year/Month for Average Reports")
+    parser.add_argument("-c", "--charts", nargs="+", help="Year/Month for Chart Reports")
+    parser.add_argument("-b", "--combine_charts", nargs="+", help="Year/Month for Combine Chart Reports")
 
-    index = 1
+    args = parser.parse_args()
 
-    while index < len(args):
-        special_arg = args[index]
+    if args.extreme:
+        for year in args.extreme:
+            data = FileReader([args.file_path, year, None]).read_files()
+            if data:
+                results = compute_yearly_summary(data)
+                display_yearly_summary(results)
+            else:
+                print("Data for this year is not available")
 
-        if special_arg == "-e":
-            years, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
-            make_year_report([file_path, years, None])
+    if args.average:
+        for month in args.average:
+            if "/" in month:
+                year, month = month.split("/")
+                data = FileReader([args.file_path, year, month]).read_files()
+                if data:
+                    results = compute_monthly_averages(data)
+                    display_monthly_averages(results)
+                else:
+                    print("Data for this month is not available")
 
-        elif special_arg == "-a":
-            months, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
-            make_month_report([file_path, months])
+    if args.charts:
+        for month in args.charts:
+            if "/" in month:
+                year, month = month.split("/")
+                data = FileReader([args.file_path, year, month]).read_files()
+                if data:
+                    results = create_temperature_chart(data)
+                    display_daily_temperature_chart(results)
+                else:
+                    print("Data for this month is not available")
 
-        elif special_arg == "-c":
-            day_chart, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
-            create_daily_charts([file_path, day_chart])
-
-        elif special_arg == "-b":
-            day_chart, index = parse_args(args, index + 1, ARGUMENTS[special_arg])
-            create_combine_daily_charts([file_path, day_chart])
-
-        else:
-            index += 1
+    if args.combine_charts:
+        for month in args.combine_charts:
+            if "/" in month:
+                year, month = month.split("/")
+                data = FileReader([args.file_path, year, month]).read_files()
+                if data:
+                    results = create_combine_chart(data)
+                    display_combine_bar_chart(results)
+                else:
+                    print("Data for this month is not available")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ MONTH_MAP = {
 }
 
 WEATHER_MAP = {
+    "weather_date" : "PKT",
     "max_temp" : "Max TemperatureC",
     "min_temp" : "Min TemperatureC",
     "max_hum" : "Max Humidity",
@@ -29,11 +30,4 @@ WEATHER_ON_DAY_STRING = {
     "MEAN_HUM_AVG" : "Average Mean Humidity: {}%",
     "TEMP_CHARTS" : "{} {}  {}C",
     "COMBINE_TEMP_CHARTS" : "{} {}  {}C - {}C"
-}
-
-ARGUMENTS = {
-    "-e" : {"-a", "-c", "-b"},
-    "-a" : {"-e", "-c", "-b"},
-    "-c" : {"-e", "-a", "-b"},
-    "-b" : {"-e", "-a", "-c"},
 }

@@ -1,73 +1,89 @@
-from utils.utils import get_weather_extreme, get_weather_average, create_weather_charts, create_combine_charts
-from constants import WEATHER_MAP, MONTH_MAP
+from dataclasses import dataclass
+from constants import WEATHER_ON_DAY_STRING
+from typing import List, Optional
 
-class WeatherReport:
-    def __init__(self, arg_list):
-        self.arg_list = arg_list
-        self.file_path, self.year, self.month = self.arg_list
 
-    def get_maximum_temperature(self):
-        return get_weather_extreme(self.arg_list, WEATHER_MAP["max_temp"])
+@dataclass
+class YearlySummary:
+    max_temp: int
+    max_temp_day : str
 
-    def get_minimum_temperature(self):
-        return get_weather_extreme(self.arg_list, WEATHER_MAP["min_temp"])
+    min_temp: int
+    min_temp_day : str
 
-    def get_maximum_humidity(self):
-        return get_weather_extreme(self.arg_list, WEATHER_MAP["max_hum"])
+    max_hum : int
+    max_hum_day : str
 
-    def get_avg_highest_temperature(self):
-        return get_weather_average(self.arg_list, WEATHER_MAP["max_temp"])
+    def get_max_temp(self):
+        return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(self.max_temp, self.max_temp_day)
 
-    def get_avg_lowest_temperature(self):
-        return get_weather_average(self.arg_list, WEATHER_MAP["min_temp"])
+    def get_min_temp(self):
+        return WEATHER_ON_DAY_STRING["MIN_TEMP"].format(self.min_temp, self.min_temp_day)
 
-    def get_avg_mean_humidity(self):
-        return get_weather_average(self.arg_list, WEATHER_MAP["mean_hum"])
+    def get_max_hum(self):
+        return WEATHER_ON_DAY_STRING["MAX_HUM"].format(self.max_hum, self.max_hum_day)
 
-    def get_daily_temperature_charts(self):
-        return create_weather_charts(self.arg_list)
 
-    def get_combine_charts(self):
-        return create_combine_charts(self.arg_list)
+@dataclass
+class MonthlyAverages:
+    max_temp_avg: int
+    min_temp_avg: int
+    mean_hum_avg: int
 
-    def display_yearly_report(self):
-        if not (self.get_maximum_temperature()):
-            print("Data for this year is not available")
-            return None
+    def get_max_avg(self):
+        return WEATHER_ON_DAY_STRING["MAX_TEMP_AVG"].format(self.max_temp_avg)
 
-        print(self.get_maximum_temperature())
-        print(self.get_minimum_temperature())
-        print(self.get_maximum_humidity())
-        print("\n")
+    def get_min_avg(self):
+        return WEATHER_ON_DAY_STRING["MIN_TEMP_AVG"].format(self.min_temp_avg)
 
-    def display_monthly_report(self):
-        if not (self.get_avg_highest_temperature()):
-            print("Data for this month is not available")
-            return None
+    def get_mean_avg(self):
+        return WEATHER_ON_DAY_STRING["MEAN_HUM_AVG"].format(self.mean_hum_avg)
 
-        print(self.get_avg_highest_temperature())
-        print(self.get_avg_lowest_temperature())
-        print(self.get_avg_mean_humidity())
-        print("\n")
 
-    def display_daily_charts(self):
-        data = self.get_daily_temperature_charts()
-        if not data:
-            print("Data for this month is not available")
-            return None
+@dataclass
+class DailyTemperatureChart:
+    max_temp: List[Optional[int]]
+    min_temp: List[Optional[int]]
+    temp_day : List[Optional[str]]
+    year : str
+    month : str
 
-        print(f"{MONTH_MAP[self.month]} {self.year}")
-        for row in data:
-            print(row)
-        print("\n")
+    def get_temp_chart(self):
+        print(f"{self.month} {self.year}")
+        for temp in range(len(self.max_temp)):
+            print(
+                WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
+                    self.temp_day[temp],
+                    f"\033[91m{'+' * self.max_temp[temp]}\033[0m" if self.max_temp[temp] is not None else "",
+                    self.max_temp[temp] if self.max_temp[temp] is not None else ""
+                )
+            )
 
-    def display_combine_charts(self):
-        data = self.get_combine_charts()
-        if not data:
-            print("Data for this month is not available")
-            return None
+            print(
+                WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
+                    self.temp_day[temp],
+                    f"\033[94m{'+' * self.min_temp[temp]}\033[0m" if self.min_temp[temp] is not None else "",
+                    self.min_temp[temp] if self.min_temp[temp] is not None else ""
+                )
+            )
 
-        print(f"{MONTH_MAP[self.month]} {self.year}")
-        for row in data:
-            print(row)
-        print("\n")
+
+@dataclass
+class CombineBarChart:
+    max_temp: List[Optional[int]]
+    min_temp: List[Optional[int]]
+    temp_day: List[Optional[str]]
+    year: str
+    month: str
+
+    def get_combine_bar_chart(self):
+        print(f"{self.month} {self.year}")
+        for temp in range(len(self.max_temp)):
+            print(
+                WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
+                    self.temp_day[temp],
+                    '+' * (self.max_temp[temp] + self.min_temp[temp]) if self.max_temp[temp] is not None else "",
+                    self.min_temp[temp] if self.max_temp[temp] is not None else "",
+                    self.max_temp[temp] if self.min_temp[temp] is not None else "",
+                )
+            )
