@@ -57,6 +57,7 @@ class DailyTemperatureChart:
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_day[temp],
+
                     f"\033[91m{'+' * self.max_temp[temp]}\033[0m" if self.max_temp[temp] is not None else "",
                     self.max_temp[temp] if self.max_temp[temp] is not None else ""
                 )
