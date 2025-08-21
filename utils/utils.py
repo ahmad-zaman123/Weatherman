@@ -44,8 +44,8 @@ def calculate_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
     return result
 
 def make_temp_chart(records : list[WeatherData]) -> DailyTemperatureChart:
-    max_temp = [row.max_temp for row in records if row.max_temp is not None]
-    min_temp = [row.min_temp for row in records if row.min_temp is not None]
+    max_temp = [row.max_temp for row in records]
+    min_temp = [row.min_temp for row in records]
 
     temp_date = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
     month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
@@ -63,8 +63,8 @@ def make_temp_chart(records : list[WeatherData]) -> DailyTemperatureChart:
     return result
 
 def make_combined_chart(records : list[WeatherData]) -> CombineBarChart:
-    max_temp = [row.max_temp for row in records if row.max_temp is not None]
-    min_temp = [row.min_temp for row in records if row.min_temp is not None]
+    max_temp = [row.max_temp for row in records]
+    min_temp = [row.min_temp for row in records]
 
     temp_date = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
     month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
