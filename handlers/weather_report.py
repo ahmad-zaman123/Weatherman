@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from constants import WEATHER_ON_DAY_STRING
 from typing import List, Optional
+
+from constants import WEATHER_ON_DAY_STRING
 
 
 @dataclass
@@ -52,6 +53,7 @@ class DailyTemperatureChart:
     def get_temp_chart(self):
         print(f"{self.month} {self.year}")
         for temp in range(len(self.temp_day)):
+
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_day[temp],
@@ -63,6 +65,7 @@ class DailyTemperatureChart:
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_day[temp],
+
                     f"\033[94m{'+' * self.min_temp[temp]}\033[0m" if self.min_temp[temp] is not None else "",
                     self.min_temp[temp] if self.min_temp[temp] is not None else ""
                 )
@@ -81,10 +84,12 @@ class CombineBarChart:
     def get_combine_bar_chart(self):
         print(f"{self.month} {self.year}")
         for temp in range(len(self.temp_day)):
+
             print(
                 WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
                     self.temp_day[temp],
                     '+' * (self.max_temp[temp] + self.min_temp[temp]) if self.max_temp[temp] is not None else "",
+
                     self.min_temp[temp] if self.max_temp[temp] is not None else "",
                     self.max_temp[temp] if self.min_temp[temp] is not None else "",
                 )

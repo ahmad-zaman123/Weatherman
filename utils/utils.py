@@ -7,7 +7,6 @@ from handlers.weather_report import YearlySummary, MonthlyAverages, DailyTempera
 
 
 def compute_yearly_summary(records : list[WeatherData]) -> YearlySummary:
-
     valid_max_temp = [row for row in records if row.max_temp is not None]
     max_temp_record = max(valid_max_temp, key = lambda row: row.max_temp)
 
@@ -29,8 +28,8 @@ def compute_yearly_summary(records : list[WeatherData]) -> YearlySummary:
     )
 
 def compute_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
-
     max_temp_avg = sum(row.max_temp for row in records if row.max_temp is not None) / len(records)
+
     min_temp_avg = sum(row.min_temp for row in records if row.min_temp is not None) / len(records)
     mean_hum_avg = sum(row.mean_hum for row in records if row.max_hum is not None) / len(records)
 
@@ -41,12 +40,10 @@ def compute_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
     )
 
 def create_temperature_chart(records : list[WeatherData]) -> DailyTemperatureChart:
-
     max_temp = [row.max_temp for row in records if row.max_temp is not None]
     min_temp = [row.min_temp for row in records if row.min_temp is not None]
 
-    temp_day = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records if row.weather_date is not None]
-
+    temp_day = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
     month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
     year = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%Y")
 
@@ -60,12 +57,10 @@ def create_temperature_chart(records : list[WeatherData]) -> DailyTemperatureCha
     )
 
 def create_combine_chart(records : list[WeatherData]) -> CombineBarChart:
-
     max_temp = [row.max_temp for row in records if row.max_temp is not None]
     min_temp = [row.min_temp for row in records if row.min_temp is not None]
 
-    temp_day = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records if row.weather_date is not None]
-
+    temp_day = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
     month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
     year = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%Y")
 
@@ -100,13 +95,12 @@ def display_combine_bar_chart(results : CombineBarChart):
 
 def read_single_file(data, file):
 
-    with open(file.path, encoding="utf-8") as file:
-
+    with (open(file.path, encoding="utf-8") as file):
         reader = csv.DictReader(file)
 
         for row in reader:
-
-            if row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "" and row[WEATHER_MAP["mean_hum"]] == "" and row[WEATHER_MAP["max_hum"]] == "" :
+            if (row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "" and
+                row[WEATHER_MAP["mean_hum"]] == "" and row[WEATHER_MAP["max_hum"]] == "") :
                 continue
 
             record = WeatherData(
