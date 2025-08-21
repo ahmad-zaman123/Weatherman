@@ -7,22 +7,22 @@ from constants import WEATHER_ON_DAY_STRING
 @dataclass
 class YearlySummary:
     max_temp: int
-    max_temp_day : str
+    max_temp_date : str
 
     min_temp: int
-    min_temp_day : str
+    min_temp_date : str
 
     max_hum : int
-    max_hum_day : str
+    max_hum_date : str
 
     def get_max_temp(self):
-        return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(self.max_temp, self.max_temp_day)
+        return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(self.max_temp, self.max_temp_date)
 
     def get_min_temp(self):
-        return WEATHER_ON_DAY_STRING["MIN_TEMP"].format(self.min_temp, self.min_temp_day)
+        return WEATHER_ON_DAY_STRING["MIN_TEMP"].format(self.min_temp, self.min_temp_date)
 
     def get_max_hum(self):
-        return WEATHER_ON_DAY_STRING["MAX_HUM"].format(self.max_hum, self.max_hum_day)
+        return WEATHER_ON_DAY_STRING["MAX_HUM"].format(self.max_hum, self.max_hum_date)
 
 
 @dataclass
@@ -31,13 +31,13 @@ class MonthlyAverages:
     min_temp_avg: int
     mean_hum_avg: int
 
-    def get_max_avg(self):
+    def get_max_temp(self):
         return WEATHER_ON_DAY_STRING["MAX_TEMP_AVG"].format(self.max_temp_avg)
 
-    def get_min_avg(self):
+    def get_min_temp(self):
         return WEATHER_ON_DAY_STRING["MIN_TEMP_AVG"].format(self.min_temp_avg)
 
-    def get_mean_avg(self):
+    def get_mean_hum(self):
         return WEATHER_ON_DAY_STRING["MEAN_HUM_AVG"].format(self.mean_hum_avg)
 
 
@@ -45,18 +45,18 @@ class MonthlyAverages:
 class DailyTemperatureChart:
     max_temp: List[Optional[int]]
     min_temp: List[Optional[int]]
-    temp_day : List[Optional[str]]
+    temp_date : List[Optional[str]]
 
     year : str
     month : str
 
     def get_temp_chart(self):
         print(f"{self.month} {self.year}")
-        for temp in range(len(self.temp_day)):
+        for temp in range(len(self.temp_date)):
 
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
-                    self.temp_day[temp],
+                    self.temp_date[temp],
 
                     f"\033[91m{'+' * self.max_temp[temp]}\033[0m" if self.max_temp[temp] is not None else "",
                     self.max_temp[temp] if self.max_temp[temp] is not None else ""
@@ -65,7 +65,7 @@ class DailyTemperatureChart:
 
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
-                    self.temp_day[temp],
+                    self.temp_date[temp],
 
                     f"\033[94m{'+' * self.min_temp[temp]}\033[0m" if self.min_temp[temp] is not None else "",
                     self.min_temp[temp] if self.min_temp[temp] is not None else ""
@@ -77,18 +77,18 @@ class DailyTemperatureChart:
 class CombineBarChart:
     max_temp: List[Optional[int]]
     min_temp: List[Optional[int]]
-    temp_day: List[Optional[str]]
+    temp_date: List[Optional[str]]
 
     year: str
     month: str
 
     def get_combine_bar_chart(self):
         print(f"{self.month} {self.year}")
-        for temp in range(len(self.temp_day)):
+        for temp in range(len(self.temp_date)):
 
             print(
                 WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
-                    self.temp_day[temp],
+                    self.temp_date[temp],
                     '+' * (self.max_temp[temp] + self.min_temp[temp]) if self.max_temp[temp] is not None else "",
 
                     self.min_temp[temp] if self.max_temp[temp] is not None else "",

@@ -1,8 +1,8 @@
 import argparse
 
 from handlers.read_files import FileReader
-from utils.utils import (compute_yearly_summary, compute_monthly_averages, display_yearly_summary, display_monthly_averages,
-create_temperature_chart, display_daily_temperature_chart, create_combine_chart, display_combine_bar_chart)
+from utils.utils import (calculate_yearly_summary, calculate_monthly_averages, show_yearly_summary,
+show_monthly_averages,make_temp_chart, show_temp_chart, make_combined_chart, show_combined_chart)
 
 
 def main():
@@ -22,8 +22,8 @@ def main():
             data = FileReader([args.file_path, year, None]).read_files()
 
             if data:
-                results = compute_yearly_summary(data)
-                display_yearly_summary(results)
+                results = calculate_yearly_summary(data)
+                show_yearly_summary(results)
             else:
                 print("Data for this year is not available")
 
@@ -35,8 +35,8 @@ def main():
                 data = FileReader([args.file_path, year, month]).read_files()
 
                 if data:
-                    results = compute_monthly_averages(data)
-                    display_monthly_averages(results)
+                    results = calculate_monthly_averages(data)
+                    show_monthly_averages(results)
                 else:
                     print("Data for this month is not available")
 
@@ -48,8 +48,8 @@ def main():
                 data = FileReader([args.file_path, year, month]).read_files()
 
                 if data:
-                    results = create_temperature_chart(data)
-                    display_daily_temperature_chart(results)
+                    results = make_temp_chart(data)
+                    show_temp_chart(results)
                 else:
                     print("Data for this month is not available")
 
@@ -61,8 +61,8 @@ def main():
                 data = FileReader([args.file_path, year, month]).read_files()
 
                 if data:
-                    results = create_combine_chart(data)
-                    display_combine_bar_chart(results)
+                    results = make_combined_chart(data)
+                    show_combined_chart(results)
                 else:
                     print("Data for this month is not available")
 
