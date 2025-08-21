@@ -107,8 +107,7 @@ def read_single_file(data, file):
         reader = csv.DictReader(file)
 
         for row in reader:
-            if (row[WEATHER_MAP["max_temp"]] == "" and row[WEATHER_MAP["min_temp"]] == "" and
-                row[WEATHER_MAP["mean_hum"]] == "" and row[WEATHER_MAP["max_hum"]] == "") :
+            if all(value == "" for key, value in row.items() if key != "PKT"):
                 continue
 
             record = WeatherData(

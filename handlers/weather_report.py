@@ -54,6 +54,7 @@ class DailyTemperatureChart:
         print(f"{self.month} {self.year}")
         for temp in range(len(self.temp_date)):
 
+            # Printing date, red '+' bars for max temperature, and its value
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_date[temp],
@@ -63,6 +64,7 @@ class DailyTemperatureChart:
                 )
             )
 
+            # Printing date, blue '+' bars for min temperature, and its value
             print(
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_date[temp],
@@ -86,6 +88,7 @@ class CombineBarChart:
         print(f"{self.month} {self.year}")
         for temp in range(len(self.temp_date)):
 
+            # Printing date, combined '+' bars for max and min temperature, and its value
             print(
                 WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
                     self.temp_date[temp],
