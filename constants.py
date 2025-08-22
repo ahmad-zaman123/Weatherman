@@ -12,3 +12,28 @@ MONTH_MAP = {
     "11": "Nov",
     "12": "Dec"
 }
+
+WEATHER_MAP = {
+    "weather_date" : "PKT",
+    "max_temp" : "Max TemperatureC",
+    "min_temp" : "Min TemperatureC",
+    "max_hum" : "Max Humidity",
+    "mean_hum" : " Mean Humidity",
+}
+
+WEATHER_ON_DAY_STRING = {
+    "MAX_TEMP" : "Highest: {}C on {}",
+    "MIN_TEMP" : "Lowest: {}C on {}",
+    "MAX_HUM" : "Humidity: {}% on {}",
+    "MAX_TEMP_AVG" : "Highest Average : {}C",
+    "MIN_TEMP_AVG" : "Lowest Average : {}C",
+    "MEAN_HUM_AVG" : "Average Mean Humidity: {}%",
+    "TEMP_CHARTS" : "{} {}  {}C",
+    "COMBINE_TEMP_CHARTS" : "{} {}  {}C - {}C"
+}
+
+BAR_COLORS = {
+    "RED" : "\033[31m",
+    "BLUE" : "\033[34m",
+    "DEFAULT" : "\033[0m"
+}

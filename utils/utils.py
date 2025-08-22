@@ -1,156 +1,150 @@
+import csv
 from datetime import datetime
 
-from handlers.read_files import FileReader
-from constants import MONTH_MAP
+from constants import MONTH_MAP, WEATHER_MAP
+from handlers.weather_data import WeatherData
+from handlers.weather_report import YearlySummary, MonthlyAverages, DailyTemperatureChart, CombineBarChart
 
 
-def calculate_avg_highest_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+def calculate_yearly_summary(records : list[WeatherData]) -> YearlySummary:
+    max_temp_rows = [row for row in records if row.max_temp is not None]
+    max_temp_entry = max(max_temp_rows, key = lambda row: row.max_temp)
 
-    attribute = "Max TemperatureC"
-    max_avg = get_weather_average(data, attribute)
+    max_hum_rows= [row for row in records if row.max_hum is not None]
+    max_hum_entry = max(max_hum_rows, key=lambda row: row.max_hum)
 
-    return f"Highest Average : {max_avg}C"
+    min_temp_rows = [row for row in records if row.min_temp is not None]
+    min_temp_entry = min(min_temp_rows, key = lambda row: row.min_temp)
 
-def calculate_avg_lowest_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+    result = YearlySummary(
+        max_temp = max_temp_entry.max_temp,
+        max_temp_date = datetime.strptime(max_temp_entry.weather_date, "%Y-%m-%d").strftime("%B %d"),
 
-    attribute = "Min TemperatureC"
-    min_avg = get_weather_average(data, attribute)
+        min_temp = min_temp_entry.min_temp,
+        min_temp_date = datetime.strptime(min_temp_entry.weather_date, "%Y-%m-%d").strftime("%B %d"),
 
-    return f"Lowest Average : {min_avg}C"
+        max_hum = max_hum_entry.max_hum,
+        max_hum_date = datetime.strptime(max_hum_entry.weather_date, "%Y-%m-%d").strftime("%B %d"),
+    )
 
-def calculate_avg_mean_humidity(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+    return result
 
-    attribute = " Mean Humidity"
-    mean_avg = get_weather_average(data, attribute)
+def calculate_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
+    max_temp_list = [row.max_temp for row in records if row.max_temp is not None]
+    max_temp = sum(max_temp_list) / len(max_temp_list)
 
-    return f"Average Mean Humidity: {mean_avg}%"
+    min_temp_list = [row.min_temp for row in records if row.min_temp is not None]
+    min_temp = sum(min_temp_list) / len(min_temp_list)
 
-def get_weather_average(data, attribute):
-    total_temp = 0
-    total_days = 0
+    mean_hum_list = [row.mean_hum for row in records if row.max_hum is not None]
+    mean_hum = sum(mean_hum_list) / len(mean_hum_list)
 
-    for row in data:
-        if row[attribute] == "":
-            continue
-        else:
-            total_temp += int(row[attribute])
-            total_days += 1
+    result = MonthlyAverages(
+        max_temp_avg=int(max_temp),
+        min_temp_avg=int(min_temp),
+        mean_hum_avg=int(mean_hum),
+    )
 
-    average = int(total_temp / total_days)
+    return result
 
-    return average
+def make_temperature_chart(records : list[WeatherData]) -> DailyTemperatureChart:
+    max_temp = [row.max_temp for row in records]
+    min_temp = [row.min_temp for row in records]
 
-def calculate_max_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+    temp_date = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
+    month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
+    year = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%Y")
 
-    attribute = "Max TemperatureC"
-    max_temp, temp_day = get_weather_extremes(data, attribute)
+    result = DailyTemperatureChart(
+        max_temp = max_temp,
+        min_temp = min_temp,
 
-    return f"Highest: {max_temp}C on {temp_day}"
+        temp_date = temp_date,
+        year = year,
+        month = month
+    )
 
-def calculate_min_temperature(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+    return result
 
-    attribute = "Min TemperatureC"
-    min_temp, temp_day = get_weather_extremes(data, attribute)
+def make_combined_chart(records : list[WeatherData]) -> CombineBarChart:
+    max_temp = [row.max_temp for row in records]
+    min_temp = [row.min_temp for row in records]
 
-    return f"Lowest: {min_temp}C on {temp_day}"
+    temp_date = [datetime.strptime(row.weather_date, "%Y-%m-%d").strftime("%d") for row in records]
+    month = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%B")
+    year = datetime.strptime(records[0].weather_date, "%Y-%m-%d").strftime("%Y")
 
-def calculate_max_humidity(arg_list):
-    file = FileReader(arg_list)
-    data = file.read_files()
+    result = CombineBarChart(
+        max_temp = max_temp,
+        min_temp = min_temp,
 
-    attribute = "Max Humidity"
-    max_hum, hum_day = get_weather_extremes(data, attribute)
+        temp_date = temp_date,
+        year = year,
+        month = month
+    )
 
-    return f"Humidity: {max_hum}% on {hum_day}"
+    return result
 
-def get_weather_extremes(data, attribute):
-    day_format = "%Y-%m-%d"
-    day = None
-    temp = None
+def show_yearly_summary(results : YearlySummary):
+    print(YearlySummary.get_max_temp(results))
+    print(YearlySummary.get_min_temp(results))
+    print(YearlySummary.get_max_hum(results))
+    print("\n")
 
-    compare = max if "Max" in attribute else min
-    for row in data:
-        if row[attribute] == "":
-            continue
-        value = int(row[attribute])
-        if temp is None or compare(temp, value) != temp:
-            temp = value
-            day = datetime.strptime(row["PKT"], day_format)
+def show_monthly_averages(results : MonthlyAverages):
+    print(MonthlyAverages.get_max_temp(results))
+    print(MonthlyAverages.get_min_temp(results))
+    print(MonthlyAverages.get_mean_hum(results))
+    print("\n")
 
-    temp_day = day.strftime("%B %d")
+def show_temperature_chart(results : DailyTemperatureChart):
+    DailyTemperatureChart.get_temp_chart(results)
+    print("\n")
 
-    return temp, temp_day
+def show_combined_chart(results : CombineBarChart):
+    CombineBarChart.get_combine_bar_chart(results)
+    print("\n")
 
 def read_single_file(data, file):
-    with open(file.path, encoding="utf-8") as file:
-        header = file.readline().strip().split(",")
 
-        for line in file:
-            values = line.split(",")
-            row = {}
+    with (open(file.path, encoding="utf-8") as file):
+        reader = csv.DictReader(file)
 
-            for key, value in enumerate(header):
-                if key < len(values):
-                    row[value] = values[key]
-            data.append(row)
+        for row in reader:
+            if all(value == "" for key, value in row.items() if key != "PKT"):
+                continue
+
+            record = WeatherData(
+                weather_date=row[WEATHER_MAP["weather_date"]],
+                max_temp=int(row[WEATHER_MAP["max_temp"]]) if row[WEATHER_MAP["max_temp"]] != "" else None,
+
+                min_temp=int(row[WEATHER_MAP["min_temp"]]) if row[WEATHER_MAP["min_temp"]] != "" else None,
+                max_hum=int(row[WEATHER_MAP["max_hum"]]) if row[WEATHER_MAP["max_hum"]] != "" else None,
+                mean_hum=int(row[WEATHER_MAP["mean_hum"]]) if row[WEATHER_MAP["mean_hum"]] != "" else None,
+            )
+            data.append(record)
 
     return data
 
-def make_year_report(arg_list):
-    file_path, years, month = arg_list
-
-    for year in years:
-        # importing WeatherReport class here due to circular import issues
-        from handlers.weather_report import WeatherReport
-        arg_list = [file_path, year, month]
-
-        report = WeatherReport(arg_list)
-        report.display_yearly_report()
-        report.generate_yearly_report(year, "report.txt")
-
-def make_month_report(arg_list):
-    file_path, arguments = arg_list
-    for arg in arguments:
-
-        if "/" in arg:
-            year, month = arg.split("/")
-            # importing WeatherReport class here due to circular import issues
-            from handlers.weather_report import WeatherReport
-            arg_list = [file_path, year, month]
-
-            report = WeatherReport(arg_list)
-            report.display_monthly_report()
-            report.generate_monthly_report(year, month, "report.txt")
-
 def read_year_month(arg_list):
-    folder, data, year, month = arg_list
-    Flag = False
+    data, folder, year, month = arg_list
+    flag = False
+    data = []
 
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and year in file.name and MONTH_MAP[month] in file.name:
             data = read_single_file(data, file)
-
-            Flag = True
+            flag = True
             break
 
-    if not Flag:
-        print("Data not Found!")
-        exit()
+    if not flag:
+        return []
 
     return data
 
 def read_year(arg_list):
-    folder, data, year, month = arg_list
+    data, folder, year, month = arg_list
+    data = []
 
     for file in folder:
         if file.is_file() and file.name.endswith(".txt") and month is None and year in file.name:

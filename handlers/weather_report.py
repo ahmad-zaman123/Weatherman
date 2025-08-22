@@ -1,53 +1,100 @@
-from utils.utils import (calculate_max_temperature, calculate_min_temperature, calculate_max_humidity,
-calculate_avg_lowest_temperature, calculate_avg_highest_temperature, calculate_avg_mean_humidity)
+from dataclasses import dataclass
+from typing import List, Optional
+
+from constants import WEATHER_ON_DAY_STRING, BAR_COLORS
 
 
-class WeatherReport:
-    def __init__(self, arg_list):
-        self.arg_list = arg_list
+@dataclass
+class YearlySummary:
+    max_temp: int
+    max_temp_date : str
 
-    def get_maximum_temperature(self):
-        return calculate_max_temperature(self.arg_list)
+    min_temp: int
+    min_temp_date : str
 
-    def get_minimum_temperature(self):
-        return calculate_min_temperature(self.arg_list)
+    max_hum : int
+    max_hum_date : str
 
-    def get_maximum_humidity(self):
-        return calculate_max_humidity(self.arg_list)
+    def get_max_temp(self):
+        return WEATHER_ON_DAY_STRING["MAX_TEMP"].format(self.max_temp, self.max_temp_date)
 
-    def get_avg_highest_temperature(self):
-        return calculate_avg_highest_temperature(self.arg_list)
+    def get_min_temp(self):
+        return WEATHER_ON_DAY_STRING["MIN_TEMP"].format(self.min_temp, self.min_temp_date)
 
-    def get_avg_lowest_temperature(self):
-        return calculate_avg_lowest_temperature(self.arg_list)
+    def get_max_hum(self):
+        return WEATHER_ON_DAY_STRING["MAX_HUM"].format(self.max_hum, self.max_hum_date)
 
-    def get_avg_mean_humidity(self):
-        return calculate_avg_mean_humidity(self.arg_list)
 
-    def display_yearly_report(self):
-        print(self.get_maximum_temperature())
-        print(self.get_minimum_temperature())
-        print(self.get_maximum_humidity())
-        print("\n")
+@dataclass
+class MonthlyAverages:
+    max_temp_avg: int
+    min_temp_avg: int
+    mean_hum_avg: int
 
-    def display_monthly_report(self):
-        print(self.get_avg_highest_temperature())
-        print(self.get_avg_lowest_temperature())
-        print(self.get_avg_mean_humidity())
-        print("\n")
+    def get_max_temp(self):
+        return WEATHER_ON_DAY_STRING["MAX_TEMP_AVG"].format(self.max_temp_avg)
 
-    def generate_yearly_report(self, year, output_file):
-        with open(output_file, "a") as file:
-            file.write(f"---------- {year} -----------\n")
+    def get_min_temp(self):
+        return WEATHER_ON_DAY_STRING["MIN_TEMP_AVG"].format(self.min_temp_avg)
 
-            file.write(f"{self.get_maximum_temperature()}\n")
-            file.write(f"{self.get_minimum_temperature()}\n")
-            file.write(f"{self.get_maximum_humidity()}\n")
+    def get_mean_hum(self):
+        return WEATHER_ON_DAY_STRING["MEAN_HUM_AVG"].format(self.mean_hum_avg)
 
-    def generate_monthly_report(self, year, month, output_file):
-        with open(output_file, "a") as file:
-            file.write(f"---------- {year}/{month} -----------\n")
 
-            file.write(f"{self.get_avg_highest_temperature()}\n")
-            file.write(f"{self.get_avg_lowest_temperature()}\n")
-            file.write(f"{self.get_avg_mean_humidity()}\n")
+@dataclass
+class DailyTemperatureChart:
+    max_temp: List[Optional[int]]
+    min_temp: List[Optional[int]]
+    temp_date : List[Optional[str]]
+
+    year : str
+    month : str
+
+    def get_temp_chart(self):
+        print(f"{self.month} {self.year}")
+        for temp in range(len(self.temp_date)):
+
+            # Printing date, red '+' bars for max temperature, and its value
+            print(
+                WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
+                    self.temp_date[temp],
+
+                    f"{BAR_COLORS['RED']}{'+' * self.max_temp[temp]}{BAR_COLORS['DEFAULT']}" if self.max_temp[temp] is not None else "",
+                    self.max_temp[temp] if self.max_temp[temp] is not None else ""
+                )
+            )
+
+            # Printing date, blue '+' bars for min temperature, and its value
+            print(
+                WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
+                    self.temp_date[temp],
+
+                    f"{BAR_COLORS['BLUE']}{'+' * self.min_temp[temp]}{BAR_COLORS['DEFAULT']}" if self.min_temp[temp] is not None else "",
+                    self.min_temp[temp] if self.min_temp[temp] is not None else ""
+                )
+            )
+
+
+@dataclass
+class CombineBarChart:
+    max_temp: List[Optional[int]]
+    min_temp: List[Optional[int]]
+    temp_date: List[Optional[str]]
+
+    year: str
+    month: str
+
+    def get_combine_bar_chart(self):
+        print(f"{self.month} {self.year}")
+        for temp in range(len(self.temp_date)):
+
+            # Printing date, combined '+' bars for max and min temperature, and their values
+            print(
+                WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
+                    self.temp_date[temp],
+                    '+' * (self.max_temp[temp] + self.min_temp[temp]) if self.max_temp[temp] is not None else "",
+
+                    self.min_temp[temp] if self.max_temp[temp] is not None else "",
+                    self.max_temp[temp] if self.min_temp[temp] is not None else "",
+                )
+            )
