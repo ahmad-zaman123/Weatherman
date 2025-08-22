@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import List, Optional
 
-from constants import WEATHER_ON_DAY_STRING
+from constants import WEATHER_ON_DAY_STRING, BAR_COLORS
 
 
 @dataclass
@@ -59,7 +59,7 @@ class DailyTemperatureChart:
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_date[temp],
 
-                    f"\033[91m{'+' * self.max_temp[temp]}\033[0m" if self.max_temp[temp] is not None else "",
+                    f"{BAR_COLORS['RED']}{'+' * self.max_temp[temp]}{BAR_COLORS['DEFAULT']}" if self.max_temp[temp] is not None else "",
                     self.max_temp[temp] if self.max_temp[temp] is not None else ""
                 )
             )
@@ -69,7 +69,7 @@ class DailyTemperatureChart:
                 WEATHER_ON_DAY_STRING["TEMP_CHARTS"].format(
                     self.temp_date[temp],
 
-                    f"\033[94m{'+' * self.min_temp[temp]}\033[0m" if self.min_temp[temp] is not None else "",
+                    f"{BAR_COLORS['BLUE']}{'+' * self.min_temp[temp]}{BAR_COLORS['DEFAULT']}" if self.min_temp[temp] is not None else "",
                     self.min_temp[temp] if self.min_temp[temp] is not None else ""
                 )
             )

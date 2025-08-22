@@ -31,3 +31,9 @@ WEATHER_ON_DAY_STRING = {
     "TEMP_CHARTS" : "{} {}  {}C",
     "COMBINE_TEMP_CHARTS" : "{} {}  {}C - {}C"
 }
+
+BAR_COLORS = {
+    "RED" : "\033[31m",
+    "BLUE" : "\033[34m",
+    "DEFAULT" : "\033[0m"
+}
