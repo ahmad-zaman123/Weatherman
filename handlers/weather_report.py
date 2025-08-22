@@ -88,7 +88,7 @@ class CombineBarChart:
         print(f"{self.month} {self.year}")
         for temp in range(len(self.temp_date)):
 
-            # Printing date, combined '+' bars for max and min temperature, and its value
+            # Printing date, combined '+' bars for max and min temperature, and their values
             print(
                 WEATHER_ON_DAY_STRING["COMBINE_TEMP_CHARTS"].format(
                     self.temp_date[temp],

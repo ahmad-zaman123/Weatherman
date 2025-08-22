@@ -30,10 +30,14 @@ def calculate_yearly_summary(records : list[WeatherData]) -> YearlySummary:
     return result
 
 def calculate_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
-    max_temp = sum(row.max_temp for row in records if row.max_temp is not None) / len(records)
+    max_temp_list = [row.max_temp for row in records if row.max_temp is not None]
+    max_temp = sum(max_temp_list) / len(max_temp_list)
 
-    min_temp = sum(row.min_temp for row in records if row.min_temp is not None) / len(records)
-    mean_hum = sum(row.mean_hum for row in records if row.max_hum is not None) / len(records)
+    min_temp_list = [row.min_temp for row in records if row.min_temp is not None]
+    min_temp = sum(min_temp_list) / len(min_temp_list)
+
+    mean_hum_list = [row.mean_hum for row in records if row.max_hum is not None]
+    mean_hum = sum(mean_hum_list) / len(mean_hum_list)
 
     result = MonthlyAverages(
         max_temp_avg=int(max_temp),
