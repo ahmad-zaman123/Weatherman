@@ -2,18 +2,39 @@ import argparse
 
 from handlers.read_files import FileReader
 from utils.utils import (calculate_yearly_summary, calculate_monthly_averages, show_yearly_summary,
-show_monthly_averages,make_temp_chart, show_temp_chart, make_combined_chart, show_combined_chart)
+show_monthly_averages,make_temperature_chart, show_temperature_chart, make_combined_chart, show_combined_chart)
 
 
 def main():
-    parser = argparse.ArgumentParser(description = "Weatherman CLI")
-    parser.add_argument("file_path", help="Path for Weather Files")
+    parser = argparse.ArgumentParser(
+        description="Weatherman CLI",
+        usage="%(prog)s file_path [-e YEAR] [-a YEAR/MONTH] [-c YEAR/MONTH] [-b YEAR/MONTH]"
+    )
 
-    parser.add_argument("-e", "--extreme", nargs="+", help = "Years for Extreme Reports" )
-    parser.add_argument("-a", "--average", nargs="+", help="Year/Month for Average Reports")
+    parser.add_argument("file_path")
+    parser.add_argument(
+        "-e", "--extreme", nargs="+",
+        help="Year(s) for extreme weather reports. "
+             "Example: -e 2004"
+    )
 
-    parser.add_argument("-c", "--charts", nargs="+", help="Year/Month for Chart Reports")
-    parser.add_argument("-b", "--combine_charts", nargs="+", help="Year/Month for Combine Chart Reports")
+    parser.add_argument(
+        "-a", "--average", nargs="+",
+        help="Year(s) or month(s) for average weather reports. "
+             "Example: -a 2006/7"
+    )
+
+    parser.add_argument(
+        "-c", "--charts", nargs="+",
+        help="Year(s) or month(s) for chart reports. "
+             "Example: -c 2007/5"
+    )
+
+    parser.add_argument(
+        "-b", "--combine_charts", nargs="+",
+        help="Year(s) or month(s) for combined chart reports. "
+             "Example: -b 2006/9"
+    )
 
     args = parser.parse_args()
 
@@ -48,8 +69,8 @@ def main():
                 data = FileReader([args.file_path, year, month]).read_files()
 
                 if data:
-                    results = make_temp_chart(data)
-                    show_temp_chart(results)
+                    results = make_temperature_chart(data)
+                    show_temperature_chart(results)
                 else:
                     print("Data for this month is not available")
 

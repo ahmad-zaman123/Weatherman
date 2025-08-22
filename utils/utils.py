@@ -47,7 +47,7 @@ def calculate_monthly_averages(records : list[WeatherData]) -> MonthlyAverages:
 
     return result
 
-def make_temp_chart(records : list[WeatherData]) -> DailyTemperatureChart:
+def make_temperature_chart(records : list[WeatherData]) -> DailyTemperatureChart:
     max_temp = [row.max_temp for row in records]
     min_temp = [row.min_temp for row in records]
 
@@ -97,7 +97,7 @@ def show_monthly_averages(results : MonthlyAverages):
     print(MonthlyAverages.get_mean_hum(results))
     print("\n")
 
-def show_temp_chart(results : DailyTemperatureChart):
+def show_temperature_chart(results : DailyTemperatureChart):
     DailyTemperatureChart.get_temp_chart(results)
     print("\n")
 
